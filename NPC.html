@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<a class="lcars-nav-btn" href="index.html">01-HOME</a>
+<a class="lcars-nav-btn" href="Random%20Name%20Generator.html">02-NAMES</a>
+<a class="lcars-nav-btn active" href="NPC.html">03-NPC</a>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NPC Dossier — LCARS // Daggerheart NPC Generator</title>
@@ -174,15 +177,30 @@ footer.lcars-footer { grid-column: 2; grid-row: 3; }
     border-radius: 0;
     transition: filter 0.14s ease, transform 0.14s ease;
   }
-  .lcars-nav-btn {display: flex; ... } flex: 1; ... }
-  .lcars-nav-btn:hover {
-    filter: brightness(1.1);
-  }
+  .lcars-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #070b0f;
+  background: var(--blue-mid);
+  border-radius: 4px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
 
-  .lcars-nav-btn.active {
-    box-shadow: inset -6px 0 0 #ffffff;
-    filter: brightness(1.12);
-  }
+.lcars-nav-btn:hover {
+  background: var(--blue-light);
+}
+
+.lcars-nav-btn.active {
+  background: var(--green-light);
+}
 
     flex: 1;
     background: linear-gradient(180deg, var(--teal) 0%, var(--green-deep) 100%);
