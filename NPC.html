@@ -154,6 +154,32 @@
   }
 
   .side-fill {
+    .lcars-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #070b0f;
+    border-radius: 0;
+    transition: filter 0.14s ease, transform 0.14s ease;
+  }
+
+  .lcars-nav-btn:hover {
+    filter: brightness(1.1);
+  }
+
+  .lcars-nav-btn.active {
+    box-shadow: inset -6px 0 0 #ffffff;
+    filter: brightness(1.12);
+  }
+
     flex: 1;
     background: linear-gradient(180deg, var(--teal) 0%, var(--green-deep) 100%);
     min-height: 80px;
@@ -550,6 +576,11 @@
 
   <!-- Left Sidebar -->
   <aside class="lcars-sidebar">
+      <!-- Left Sidebar -->
+  <aside class="lcars-sidebar">
+    <a href="index.html" class="lcars-nav-btn" style="background: #a9cce3;">01-HOME</a>
+    <a href="Sound-Name%20Generator%20%E2%80%94%20LCARS%20Phoneme%20Frequency%20Engine.html" class="lcars-nav-btn" style="background: #7fb3d5;">02-NAMES</a>
+    <a href="NPC.html" class="lcars-nav-btn active" style="background: #73c6b6;" aria-current="page">03-NPC</a>
     <div class="side-block blue">Dossier Matrix</div>
     <div class="duality" aria-hidden="true">
       <div class="die-col">
@@ -564,6 +595,7 @@
     <div class="side-block green">SRD 1.0 Data</div>
     <div class="side-fill" aria-hidden="true"></div>
   </aside>
+
 
   <!-- Main Workspace -->
   <main class="lcars-main">
