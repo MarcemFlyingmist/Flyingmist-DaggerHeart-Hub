@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPC Dossier — LCARS // Daggerheart NPC Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  .lcars-top-left { grid-column: 1; grid-row: 1; }
+.lcars-top-bar  { grid-column: 2; grid-row: 1; }
+.lcars-sidebar  { grid-column: 1; grid-row: 2; min-width: 0; }
+.lcars-main     { grid-column: 2; grid-row: 2; min-width: 0; }
+.lcars-bottom-left { grid-column: 1; grid-row: 3; }
+footer.lcars-footer { grid-column: 2; grid-row: 3; }
+  :root {
+    --bg: #070b0f;
+    --panel: #0d141b;
+    --panel-alt: #111b24;
+    --ink: #e4f2f1;
+    --ink-dim: #8ba6ab;
+
+    /* Soft Blue & Soft Green LCARS Palette */
+    --blue-light: #89c4f4;
+    --blue-mid: #5b9bd5;
+    --blue-deep: #3a6ea5;
+    --green-light: #90e0c6;
+    --green-mid: #52b788;
+    --green-deep: #2d6a4f;
+    --teal: #66b2b2;
+
+    --radius-elbow: 28px;
+    --radius-pill: 999px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Roboto Condensed', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  body {
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---- LCARS Outer Frame ---- */
+  .lcars-shell {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+  }
+
+  /* Top Elbow + Header Bar */
+  .lcars-top-left {
+    background: var(--blue-mid);
+    border-top-left-radius: var(--radius-elbow);
+    min-height: 64px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 8px 14px;
+    font-family: 'Antonio', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #070b0f;
+  }
+
+  .lcars-top-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lcars-header-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+  }
+
+  h1 {
+    font-family: 'Antonio', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--blue-light);
+    line-height: 1.05;
+  }
+
+  .eyebrow {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-light);
+  }
+
+  .lcars-strip {
+    display: flex;
+    gap: 6px;
+    height: 18px;
+  }
+
+  .seg-1 { flex: 3; background: var(--blue-light); border-radius: 4px; }
+  .seg-2 { flex: 2; background: var(--green-light); border-radius: 4px; }
+  .seg-3 { flex: 1; background: var(--teal); border-radius: 4px; }
+  .seg-4 { width: 42px; background: var(--green-mid); border-radius: 0 var(--radius-pill) var(--radius-pill) 0; }
+
+  /* Left Sidebar */
+  .lcars-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .side-block {
+    background: var(--panel);
+    border-left: 6px solid var(--green-mid);
+    padding: 12px 12px;
+    font-family: 'Antonio', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .side-block.blue {
+    background: var(--blue-deep);
+    border-left: none;
+    color: #070b0f;
+    font-weight: 700;
+    text-align: right;
+    font-size: 0.95rem;
+    border-radius: 4px;
+  }
+
+  .side-block.green {
+    background: var(--green-mid);
+    border-left: none;
+    color: #070b0f;
+    font-weight: 700;
+    text-align: right;
+    font-size: 0.95rem;
+    border-radius: 4px;
+  }
+
+  .side-fill {
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 12px 14px;
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #070b0f;
+    border-radius: 0;
+    transition: filter 0.14s ease, transform 0.14s ease;
+  }
+  .lcars-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #070b0f;
+  background: var(--blue-mid);
+  border-radius: 4px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lcars-nav-btn:hover {
+  background: var(--blue-light);
+}
+
+.lcars-nav-btn.active {
+  background: var(--green-light);
+}
+
+    flex: 1;
+    background: linear-gradient(180deg, var(--teal) 0%, var(--green-deep) 100%);
+    min-height: 80px;
+    border-radius: 4px;
+  }
+
+  /* Sidebar Duality Readout */
+  .duality {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 14px 10px;
+    background: var(--panel);
+    border: 1px solid rgba(137, 196, 244, 0.28);
+    border-radius: 8px;
+  }
+
+  .die-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .die {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Antonio', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: 2px solid;
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .die.hope {
+    border-color: var(--green-light);
+    color: var(--green-light);
+    background: rgba(144, 224, 198, 0.08);
+    box-shadow: 0 0 14px rgba(144, 224, 198, 0.28);
+  }
+
+  .die.fear {
+    border-color: var(--blue-light);
+    color: var(--blue-light);
+    background: rgba(137, 196, 244, 0.08);
+    box-shadow: 0 0 14px rgba(137, 196, 244, 0.28);
+  }
+
+  .die.spin { transform: rotate(360deg) scale(1.12); }
+
+  .die-label {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* Main Content Area */
+  .lcars-main {
+    background: var(--panel);
+    border: 1px solid rgba(137, 196, 244, 0.2);
+    border-radius: 12px;
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .lede {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-dim);
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  /* ---- LCARS NPC Dossier Card ---- */
+  .card {
+    position: relative;
+    background: var(--panel-alt);
+    border: 2px solid var(--blue-mid);
+    border-left: 10px solid var(--green-light);
+    border-radius: 12px;
+    padding: 22px 24px 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(137, 196, 244, 0.3);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ancestry-badge {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #070b0f;
+    background: var(--blue-light);
+    border-radius: var(--radius-pill);
+    padding: 4px 14px;
+  }
+
+  .age-tag {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #070b0f;
+    background: var(--green-light);
+    border-radius: var(--radius-pill);
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+
+  #npcName {
+    font-family: 'Antonio', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.8vw, 2.5rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 2px 0 6px;
+    color: var(--ink);
+  }
+
+  .identity-subrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  #npcGender {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #070b0f;
+    background: var(--teal);
+    border-radius: var(--radius-pill);
+    padding: 2px 12px;
+  }
+
+  #npcType {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-light);
+  }
+
+  .feature-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 12px;
+    background: rgba(7, 11, 15, 0.55);
+    border-left: 3px solid var(--blue-mid);
+    border-radius: 4px;
+    line-height: 1.45;
+    font-size: 1rem;
+  }
+
+  .feature-row.demeanor-row {
+    border-left-color: var(--green-light);
+    margin-top: 4px;
+  }
+
+  .feature-row .label {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+  }
+
+  .feature-row.demeanor-row .label {
+    color: var(--green-light);
+  }
+
+  .card-bottom-rule {
+    border: none;
+    border-top: 1px dashed rgba(144, 224, 198, 0.35);
+    margin: 14px 0 8px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    font-family: 'Antonio', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--green-light);
+    color: #070b0f;
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    font-family: 'Antonio', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--blue-light);
+    border: 2px solid var(--blue-mid);
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    background: var(--blue-mid);
+    color: #070b0f;
+    border-color: var(--blue-light);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 2px;
+  }
+
+  /* History Log */
+  .history-section {
+    padding-top: 6px;
+    border-top: 1px solid rgba(137, 196, 244, 0.2);
+  }
+
+  .history-label {
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin: 10px 0 10px;
+  }
+
+  .history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background: rgba(91, 155, 213, 0.14);
+    color: var(--ink);
+    border: 1px solid var(--blue-mid);
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+  }
+
+  .chip:hover {
+    background: var(--blue-light);
+    color: #070b0f;
+    border-color: var(--blue-light);
+  }
+
+  /* Bottom Elbow + Footer */
+  .lcars-bottom-left {
+    background: var(--green-mid);
+    border-bottom-left-radius: var(--radius-elbow);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px 14px;
+    font-family: 'Antonio', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #070b0f;
+  }
+
+  footer.lcars-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--ink-dim);
+    padding: 0 4px;
+    margin: 0;
+  }
+
+  .footer-copy strong {
+    color: var(--green-light);
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+    .lcars-shell {
+      grid-template-columns: 1fr;
+    }
+    .lcars-top-left {
+      border-top-right-radius: 16px;
+      border-top-left-radius: 16px;
+      min-height: 36px;
+      justify-content: flex-start;
+    }
+    .lcars-sidebar {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .duality { flex: 1; min-width: 150px; }
+    .side-block.blue, .side-block.green { flex: 1; text-align: center; }
+    .side-fill { display: none; }
+    .feature-row { grid-template-columns: 1fr; gap: 4px; }
+    .lcars-bottom-left {
+      border-bottom-right-radius: 16px;
+      border-bottom-left-radius: 16px;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .die, .btn-primary, .btn-ghost, .chip { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lcars-shell">
+  <!-- Top Left Elbow -->
+  <div class="lcars-top-left">LCARS 03-NPC</div>
+
+  <!-- Top Header + Segmented Bar -->
+  <header class="lcars-top-bar">
+    <div class="lcars-header-title-row">
+      <h1>NPC Dossier Generator</h1>
+      <span class="eyebrow">Daggerheart Companion Tool</span>
+    </div>
+    <div class="lcars-strip" aria-hidden="true">
+      <div class="seg-1"></div>
+      <div class="seg-2"></div>
+      <div class="seg-3"></div>
+      <div class="seg-4"></div>
+    </div>
+  </header>
+
+  <!-- Left Sidebar -->
+  <aside class="lcars-sidebar">
+    <a href="index.html" class="lcars-nav-btn" style="background: #a9cce3;">01-HOME</a>
+    <a href="Sound-Name%20Generator%20%E2%80%94%20LCARS%20Phoneme%20Frequency%20Engine.html" class="lcars-nav-btn" style="background: #7fb3d5;">02-NAMES</a>
+    <a href="NPC.html" class="lcars-nav-btn active" style="background: #73c6b6;" aria-current="page">03-NPC</a>
+    <div class="side-block blue">Dossier Matrix</div>
+    <div class="duality" aria-hidden="true">
+      <div class="die-col">
+        <div class="die hope" id="hopeDie">H</div>
+        <span class="die-label">Hope</span>
+      </div>
+      <div class="die-col">
+        <div class="die fear" id="fearDie">F</div>
+        <span class="die-label">Fear</span>
+      </div>
+    </div>
+    <div class="side-block green">SRD 1.0 Data</div>
+    <div class="side-fill" aria-hidden="true"></div>
+  </aside>
+
+
+  <!-- Main Workspace -->
+  <main class="lcars-main">
+    <p class="lede">Conjure a stranger for your table — an ancestry, a gender, an age, a build, a face, a wardrobe, and a temperament, all drawn at random for whenever the story needs a new face.</p>
+
+    <section class="card" aria-live="polite">
+      <div class="card-top">
+        <span class="ancestry-badge" id="npcAncestry">Ancestry</span>
+        <span class="age-tag" id="npcAge">Age —</span>
+      </div>
+      <div id="npcName">Ready</div>
+      <div class="identity-subrow">
+        <span id="npcGender">—</span>
+        <span id="npcType">press conjure to meet them</span>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-row"><span class="label">Build</span><span id="npcBuild">—</span></div>
+        <div class="feature-row"><span class="label">Face</span><span id="npcFace">—</span></div>
+        <div class="feature-row"><span class="label">Attire</span><span id="npcAttire">—</span></div>
+      </div>
+
+      <hr class="card-bottom-rule">
+
+      <div class="feature-row demeanor-row"><span class="label">Demeanor</span><span id="npcDemeanor">—</span></div>
+    </section>
+
+    <div class="controls">
+      <button type="button" class="btn-primary" id="generateBtn">Conjure NPC</button>
+      <button type="button" class="btn-ghost" id="copyBtn">Copy Dossier</button>
+    </div>
+
+    <section class="history-section">
+      <p class="history-label">Recently Conjured</p>
+      <div class="history" id="history"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Left Elbow -->
+  <div class="lcars-bottom-left">ONLINE</div>
+
+  <!-- Bottom Footer Strip -->
+  <footer class="lcars-footer">
+    <div class="lcars-strip" aria-hidden="true">
+      <div class="seg-2"></div>
+      <div class="seg-1"></div>
+      <div class="seg-3"></div>
+      <div class="seg-4"></div>
+    </div>
+    <p class="footer-copy">Ancestries, lifespans, and setting terminology are drawn from the <strong>Daggerheart System Reference Document 1.0</strong>, released by Darrington Press as Public Game Content under the Darrington Press Community Gaming License. Names are invented, generated from weighted English phoneme frequencies rather than any ancestry-specific language — treat them as a starting point to reflavor as your table's setting calls for.</p>
+  </footer>
+</div>
+
+<script>
+  /* ---------------- Name generation (phoneme-frequency based) ---------------- */
+  const CONSONANTS = [
+    {ipa:'n', sp:'n', w:7.24},{ipa:'t', sp:'t', w:7.13},{ipa:'r', sp:'r', w:6.94},
+    {ipa:'s', sp:'s', w:6.32},{ipa:'d', sp:'d', w:5.31},{ipa:'l', sp:'l', w:5.07},
+    {ipa:'m', sp:'m', w:4.75},{ipa:'k', sp:'k', w:4.06},{ipa:'ð', sp:'th', w:3.98},
+    {ipa:'z', sp:'z', w:2.86},{ipa:'w', sp:'w', w:2.81, coda:false},{ipa:'h', sp:'h', w:2.16, coda:false},
+    {ipa:'v', sp:'v', w:2.00},{ipa:'b', sp:'b', w:1.98},{ipa:'f', sp:'f', w:1.79},
+    {ipa:'p', sp:'p', w:1.78},{ipa:'g', sp:'g', w:1.05},{ipa:'ŋ', sp:'ng', w:1.03, onset:false},
+    {ipa:'ʃ', sp:'sh', w:0.96},{ipa:'j', sp:'y', w:0.88, coda:false},{ipa:'tʃ', sp:'ch', w:0.61},
+    {ipa:'dʒ', sp:'j', w:0.60},{ipa:'θ', sp:'th', w:0.52},{ipa:'ʒ', sp:'zh', w:0.10, onset:false}
+  ];
+  const VOWELS = [
+    {sp:'a', w:8.48},{sp:'i', w:6.32},{sp:'a', w:3.93},{sp:'ah', w:2.35},{sp:'e', w:2.19},
+    {sp:'oh', w:1.64},{sp:'ee', w:1.65},{sp:'u', w:1.87},{sp:'ay', w:1.71},{sp:'er', w:1.55},
+    {sp:'y', w:1.53},{sp:'oo', w:1.36},{sp:'aw', w:1.20},{sp:'oo', w:0.89},{sp:'ow', w:0.35},{sp:'oy', w:0.09}
+  ];
+  const CLUSTERS = [
+    {sp:'br', w:1.4},{sp:'tr', w:1.4},{sp:'st', w:1.6},{sp:'cr', w:1.3},{sp:'pr', w:1.3},
+    {sp:'dr', w:1.2},{sp:'gr', w:1.0},{sp:'fr', w:1.1},{sp:'bl', w:1.0},{sp:'cl', w:1.0},
+    {sp:'fl', w:0.9},{sp:'sp', w:0.9},{sp:'pl', w:0.8},{sp:'sl', w:0.7},{sp:'sw', w:0.6},
+    {sp:'gl', w:0.6},{sp:'sm', w:0.5},{sp:'sn', w:0.5},{sp:'thr', w:0.5},{sp:'tw', w:0.4},{sp:'shr', w:0.3}
+  ];
+
+  const onsetConsonants = CONSONANTS.filter(c => c.onset !== false);
+  const codaConsonants = CONSONANTS.filter(c => c.coda !== false);
+  const SYLLABLE_WEIGHTS = [{n:2, w:60},{n:3, w:30},{n:4, w:10}];
+
+  function pick(pool){
+    const total = pool.reduce((s, x) => s + x.w, 0);
+    let r = Math.random() * total;
+    for (const item of pool){
+      r -= item.w;
+      if (r <= 0) return item;
+    }
+    return pool[pool.length - 1];
+  }
+
+  function pickSyllableCount(){
+    return pick(SYLLABLE_WEIGHTS).n;
+  }
+
+  function buildSyllable(isFinal){
+    let text = '';
+    const onsetRoll = Math.random();
+    if (onsetRoll < 0.85){
+      const useCluster = Math.random() < 0.14;
+      const c = useCluster ? pick(CLUSTERS) : pick(onsetConsonants);
+      text += c.sp;
+    }
+    const v = pick(VOWELS);
+    text += v.sp;
+    const codaChance = isFinal ? 0.5 : 0.4;
+    if (Math.random() < codaChance){
+      const c = pick(codaConsonants);
+      text += c.sp;
+    }
+    return text;
+  }
+
+  function cleanup(text){
+    text = text.replace(/(.)\1{2,}/g, '$1$1');
+    text = text.replace(/([a-z])\1$/i,'$1');
+    return text;
+  }
+
+  function generateName(){
+    const n = pickSyllableCount();
+    let text = '';
+    for (let i = 0; i < n; i++){
+      text += buildSyllable(i === n - 1);
+    }
+    text = cleanup(text);
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  /* ---------------- Daggerheart ancestry & flavor data ---------------- */
+  const GENDERS = ['Male', 'Female'];
+
+  const ANCESTRIES = [
+    'Clank','Drakona','Dwarf','Elf','Faerie','Faun','Firbolg','Fungril','Galapa',
+    'Giant','Goblin','Halfling','Human','Infernis','Katari','Orc','Ribbet','Simiah'
+  ];
+
+  const LIFESPANS = {
+    Clank: 400, Drakona: 350, Dwarf: 250, Elf: 350, Faerie: 50, Faun: 225,
+    Firbolg: 150, Fungril: 300, Galapa: 150, Giant: 75, Goblin: 100, Halfling: 150,
+    Human: 100, Infernis: 350, Katari: 150, Orc: 125, Ribbet: 100, Simiah: 100
+  };
+
+  const LIFE_STAGES = [
+    {label: 'young adult', lo: 0.12, hi: 0.25, w: 30},
+    {label: 'adult', lo: 0.25, hi: 0.55, w: 40},
+    {label: 'middle-aged', lo: 0.55, hi: 0.75, w: 20},
+    {label: 'elder', lo: 0.75, hi: 0.95, w: 10}
+  ];
+
+  function generateAge(ancestry){
+    const lifespan = LIFESPANS[ancestry] || 100;
+    const stage = pick(LIFE_STAGES.map(s => ({...s, w: s.w})));
+    const frac = stage.lo + Math.random() * (stage.hi - stage.lo);
+    const age = Math.max(1, Math.round(lifespan * frac));
+    return {age, stage: stage.label};
+  }
+
+  const BODY_TYPES = [
+    'wiry and quick on their feet', 'broad-shouldered and solidly built',
+    'willowy with long, deliberate limbs', 'stocky and barrel-chested',
+    'gaunt and sinewy', 'soft-bodied and round-faced',
+    'compact and densely muscled', 'towering and rawboned',
+    'lean, with a slight forward hunch', 'powerfully built, like they work with their hands',
+    'slight and delicate in frame', 'thick-necked and heavy-set',
+    'graceful and light-footed', 'scarred and weathered from hard living',
+    'plump, with a jovial roundness', 'angular, all sharp elbows and edges',
+    'short and sturdy', 'long-legged and lanky',
+    'frail-looking but surprisingly wiry', 'square-jawed and imposing'
+  ];
+
+  const FACES = [
+    'a weathered face framed by unkempt hair', 'sharp cheekbones and a calculating gaze',
+    'a warm, open face that smiles easily', 'a jagged old scar crossing one brow',
+    'deep-set eyes that seem to miss nothing', 'a crooked nose from a long-healed break',
+    'a face that looks perpetually amused', 'heavy brows over a stern expression',
+    'freckled cheeks and a youthful look', 'hollow cheeks and tired eyes',
+    'a wide, easy grin', 'piercing eyes beneath a furrowed brow',
+    'a face etched with old worry lines', 'bright, curious eyes and a soft jaw',
+    'a stony, unreadable expression', 'sun-weathered skin and a habitual squint',
+    'an asymmetrical smile and dimpled cheeks', 'a proud, high-boned face',
+    'tired eyes ringed with dark circles', 'a mischievous glint that never quite fades'
+  ];
+
+  const CLOTHING = [
+    "a patched traveler's cloak over plain wool", 'a finely tailored coat with brass buttons',
+    "a worn leather apron dusted with soot", 'flowing robes dyed a deep indigo',
+    'a practical tunic and mud-caked boots', 'a richly embroidered vest and silk scarf',
+    'a plain homespun dress with a frayed hem', 'battle-worn leather armor over a linen shirt',
+    "a merchant's colorful, layered garb", 'a threadbare cloak clasped with old bone',
+    'a uniform bearing a faded insignia', 'a hooded traveling cloak, road-stained',
+    'elegant courtly attire, slightly out of fashion', 'simple work clothes, sleeves rolled up',
+    'a patchwork of mismatched secondhand garments', 'modest clothing dressed up with ornate jewelry',
+    "a weathered sailor's coat and salt-stiffened boots", 'ceremonial robes marked with old symbols',
+    "a ranger's practical, layered leathers", "shabby finery that's seen far better days"
+  ];
+
+  const DEMEANORS = [
+    'guarded and slow to trust', 'boisterous and quick to laugh',
+    'quietly watchful, saying little', 'nervous, fidgeting with their hands',
+    'warm and immediately welcoming', 'brusque and impatient with strangers',
+    'curious to a fault, full of questions', 'weary, as if carrying an old burden',
+    'proud and quick to correct others', 'gentle-spoken and endlessly patient',
+    'sharp-tongued with a dry wit', 'eager to please and easily flustered',
+    'calm and unflappable under pressure', 'openly suspicious of outsiders',
+    'cheerfully oblivious to tension', 'cold and strictly businesslike',
+    'melancholic, prone to long silences', 'eager, a little too enthusiastic',
+    'confident bordering on arrogant', 'kind but firm, like an old teacher'
+  ];
+
+  function pickFrom(arr){
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function generateNPC(){
+    const ancestry = pickFrom(ANCESTRIES);
+    const gender = pickFrom(GENDERS);
+    const {age, stage} = generateAge(ancestry);
+    return {
+      name: generateName(),
+      gender,
+      ancestry,
+      age,
+      stage,
+      build: pickFrom(BODY_TYPES),
+      face: pickFrom(FACES),
+      attire: pickFrom(CLOTHING),
+      demeanor: pickFrom(DEMEANORS)
+    };
+  }
+
+  /* ---------------- Rendering ---------------- */
+  const nameEl = document.getElementById('npcName');
+  const genderEl = document.getElementById('npcGender');
+  const typeEl = document.getElementById('npcType');
+  const ancestryEl = document.getElementById('npcAncestry');
+  const ageEl = document.getElementById('npcAge');
+  const buildEl = document.getElementById('npcBuild');
+  const faceEl = document.getElementById('npcFace');
+  const attireEl = document.getElementById('npcAttire');
+  const demeanorEl = document.getElementById('npcDemeanor');
+  const historyEl = document.getElementById('history');
+  const generateBtn = document.getElementById('generateBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const hopeDie = document.getElementById('hopeDie');
+  const fearDie = document.getElementById('fearDie');
+
+  let history = [];
+  let current = null;
+
+  function renderNPC(npc){
+    nameEl.textContent = npc.name;
+    genderEl.textContent = npc.gender;
+    typeEl.textContent = 'Non-Player Character';
+    ancestryEl.textContent = npc.ancestry;
+    ageEl.textContent = `Age ${npc.age} · ${npc.stage}`;
+    buildEl.textContent = npc.build;
+    faceEl.textContent = npc.face;
+    attireEl.textContent = npc.attire;
+    demeanorEl.textContent = npc.demeanor;
+    current = npc;
+  }
+
+  function addToHistory(npc){
+    history.unshift(npc);
+    if (history.length > 12) history.pop();
+    renderHistory();
+  }
+
+  function renderHistory(){
+    historyEl.innerHTML = '';
+    history.forEach(npc => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = `${npc.name} (${npc.gender[0]} · ${npc.ancestry})`;
+      chip.addEventListener('click', () => renderNPC(npc));
+      historyEl.appendChild(chip);
+    });
+  }
+
+  function spinDice(){
+    hopeDie.classList.add('spin');
+    fearDie.classList.add('spin');
+    setTimeout(() => {
+      hopeDie.classList.remove('spin');
+      fearDie.classList.remove('spin');
+    }, 500);
+  }
+
+  function handleGenerate(){
+    spinDice();
+    const npc = generateNPC();
+    renderNPC(npc);
+    addToHistory(npc);
+  }
+
+  generateBtn.addEventListener('click', handleGenerate);
+
+  copyBtn.addEventListener('click', async () => {
+    if (!current) return;
+    const text = `${current.name} — ${current.gender}, ${current.ancestry}, Age ${current.age} (${current.stage})\n` +
+      `Build: ${current.build}\n` +
+      `Face: ${current.face}\n` +
+      `Attire: ${current.attire}\n` +
+      `Demeanor: ${current.demeanor}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = original; }, 1200);
+    } catch (e) {
+      copyBtn.textContent = 'Select & copy manually';
+    }
+  });
+
+  handleGenerate();
+</script>
+</body>
+</html>

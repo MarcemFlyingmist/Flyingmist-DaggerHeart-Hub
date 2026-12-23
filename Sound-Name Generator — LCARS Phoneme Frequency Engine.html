@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLYINGMIST // Sound-Name Generator — Phoneme Frequency Engine</title>
+  <!-- Google Fonts: Antonio & Roboto Condensed for authentic LCARS geometry + IBM Plex Mono for IPA & frequencies -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-deep: #070b0f;
+      --bg-panel: #0d151c;
+      --bg-panel-elevated: #111b24;
+      --blue-soft: #7bb3d4;
+      --blue-ice: #9ecae1;
+      --blue-cerulean: #5689a8;
+      --green-mint: #7ac7a8;
+      --green-teal: #5ca388;
+      --green-seafoam: #a1d9c2;
+      --text-main: #e8f4f8;
+      --text-muted: #93b0c2;
+      --border-subtle: rgba(123, 179, 212, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-lcars {
+      font-family: 'Antonio', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .font-mono-ipa {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Authentic LCARS Elbows */
+    .lcars-elbow-top-left {
+      background-color: var(--blue-soft);
+      border-top-left-radius: 36px;
+      position: relative;
+    }
+
+    .lcars-elbow-top-left::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 28px;
+      height: 28px;
+      background-color: var(--bg-deep);
+      border-top-left-radius: 18px;
+    }
+
+    .lcars-elbow-bottom-left {
+      background-color: var(--green-teal);
+      border-bottom-left-radius: 36px;
+      position: relative;
+    }
+
+    .lcars-elbow-bottom-left::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28px;
+      height: 28px;
+      background-color: var(--bg-deep);
+      border-bottom-left-radius: 18px;
+    }
+
+    /* LCARS Pill Buttons */
+    .lcars-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      font-family: 'Antonio', 'Roboto Condensed', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .lcars-pill:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .lcars-pill:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .lcars-nav-btn {
+      width: 100%;
+      justify-content: flex-end;
+      padding: 0.85rem 1.1rem;
+      border-radius: 4px 9999px 9999px 4px;
+      color: #070b0f;
+      font-size: 0.98rem;
+      position: relative;
+      text-decoration: none;
+    }
+
+    @media (min-width: 1024px) {
+      .lcars-nav-btn {
+        border-radius: 0;
+        text-align: right;
+        padding: 0.95rem 1rem 0.65rem 0.75rem;
+      }
+      .lcars-nav-btn.active {
+        box-shadow: inset -6px 0 0 #ffffff;
+        filter: brightness(1.12);
+      }
+    }
+
+    .lcars-nav-btn.active {
+      outline: 2px solid #e8f4f8;
+      outline-offset: -2px;
+    }
+
+    /* Panels & Framing */
+    .lcars-card {
+      background: linear-gradient(160deg, rgba(17, 27, 36, 0.96), rgba(13, 21, 28, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Segmented Syllable Control */
+    .lcars-segmented {
+      display: inline-flex;
+      border: 1px solid rgba(123, 179, 212, 0.4);
+      border-radius: 9999px;
+      overflow: hidden;
+      background-color: var(--bg-panel);
+    }
+
+    .lcars-segmented button {
+      font-family: 'Antonio', 'Roboto Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lcars-segmented button + button {
+      border-left: 1px solid rgba(123, 179, 212, 0.3);
+    }
+
+    .lcars-segmented button:hover {
+      color: var(--text-main);
+      background: rgba(123, 179, 212, 0.12);
+    }
+
+    .lcars-segmented button.active {
+      background: var(--blue-soft);
+      color: #070b0f;
+    }
+
+    /* Animated Phoneme Frequency Bars */
+    .bars-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      height: 150px;
+      padding: 16px 12px 0;
+      border-bottom: 2px solid rgba(123, 179, 212, 0.35);
+      background: linear-gradient(180deg, rgba(7, 11, 15, 0.35) 0%, rgba(17, 27, 36, 0.55) 100%);
+      border-radius: 12px 12px 0 0;
+      overflow-x: auto;
+    }
+
+    .bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 34px;
+    }
+
+    .bar-track {
+      width: 18px;
+      height: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(123, 179, 212, 0.08);
+      border-radius: 9999px 9999px 2px 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: 0%;
+      border-radius: 9999px 9999px 0 0;
+      transition: height 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 0 10px rgba(122, 199, 168, 0.35);
+    }
+
+    .bar label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-ice);
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .bar small {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      color: var(--green-seafoam);
+      margin-bottom: 4px;
+    }
+
+    /* History Chips */
+    .history-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: rgba(123, 179, 212, 0.14);
+      color: var(--blue-ice);
+      border: 1px solid rgba(123, 179, 212, 0.32);
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    .history-chip:hover {
+      background: rgba(122, 199, 168, 0.22);
+      border-color: var(--green-mint);
+      color: var(--green-seafoam);
+      transform: translateY(-1px);
+    }
+
+    /* Subtle scanline dot grid */
+    .scanline-bg {
+      background-image: radial-gradient(rgba(123, 179, 212, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    @media (max-width: 520px) {
+      .bars-stage { gap: 6px; }
+      .bar { min-width: 26px; }
+      .bar-track { width: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar-fill, .lcars-pill, .history-chip, .lcars-segmented button {
+        transition: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d637d;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7bb3d4;
+    }
+  </style>
+</head>
+<body class="scanline-bg min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 right-4 z-[10000] pointer-events-none opacity-0 transition-all duration-200 transform translate-y-2">
+    <div class="lcars-pill px-5 py-2.5 text-sm shadow-2xl" style="background-color: var(--green-mint); color: #070b0f;">
+      <span id="toast-text">COPIED TO CLIPBOARD</span>
+    </div>
+  </div>
+
+  <!-- Outer Responsive LCARS Frame -->
+  <div class="flex-1 w-full max-w-[1440px] mx-auto p-2 sm:p-4 lg:p-5 flex flex-col gap-3">
+
+    <!-- TOP LCARS HEADER BAR -->
+    <header class="flex items-stretch gap-2 min-h-[76px]">
+      <!-- Top-Left Elbow -->
+      <div class="hidden lg:flex w-44 shrink-0 lcars-elbow-top-left items-end justify-start p-3 pb-2">
+        <span class="font-lcars text-xs font-bold text-[#070b0f] tracking-widest">SYS-47</span>
+      </div>
+
+      <!-- Header Content & Segmented Bars -->
+      <div class="flex-1 flex flex-col justify-between gap-1.5 min-w-0">
+        <!-- Upper Title Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-r-full lg:rounded-l-none rounded-l-full" style="background: linear-gradient(90deg, var(--bg-panel), var(--bg-panel-elevated)); border: 1px solid var(--border-subtle);">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0 animate-pulse" style="background-color: var(--green-mint);"></span>
+            <h1 class="font-lcars text-xl sm:text-2xl lg:text-3xl font-bold tracking-wider truncate" style="color: var(--blue-ice);">
+              FLYINGMIST <span style="color: var(--green-seafoam);">//</span> PHONEME FREQUENCY ENGINE
+            </h1>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-lcars font-bold" style="background-color: rgba(123, 179, 212, 0.15); color: var(--blue-ice);">
+              <span>STARDATE</span>
+              <span id="stardate-display" style="color: var(--green-mint);">00000.0</span>
+            </div>
+            <div class="px-3 py-1 rounded-full text-xs font-lcars font-bold" style="background-color: var(--blue-soft); color: #070b0f;">
+              <span>02-NAMES</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Color Block Strip -->
+        <div class="flex items-center gap-1.5 h-3.5 w-full">
+          <div class="h-full w-16 sm:w-28 rounded-l-full lg:rounded-l-none" style="background-color: var(--blue-cerulean);"></div>
+          <div class="h-full flex-1" style="background-color: var(--blue-soft);"></div>
+          <div class="h-full w-12 sm:w-24" style="background-color: var(--green-teal);"></div>
+          <div class="h-full w-8 sm:w-16 rounded-r-full" style="background-color: var(--green-mint);"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY: LEFT SIDEBAR + CONTENT VIEWPORT -->
+    <div class="flex-1 flex flex-col lg:flex-row gap-3 min-h-0">
+
+      <!-- LEFT LCARS NAVIGATION COLUMN -->
+      <aside class="w-full lg:w-44 shrink-0 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+        <a href="index.html" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--blue-ice);">
+          <span>01-HOME</span>
+        </a>
+        <button type="button" class="lcars-nav-btn font-lcars font-bold active shrink-0 lg:shrink" style="background-color: var(--blue-soft);" aria-current="page">
+          <span>02-NAMES</span>
+        </button>
+        <a href="NPC.html" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--green-teal);">
+          <span>03-NPC</span>
+        </a>
+
+        <button type="button" id="sidebar-coffee-btn" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--green-mint);">
+          <span>04-FUEL ☕</span>
+        </button>
+
+        <!-- Decorative LCARS Readout Stack (Desktop Only) -->
+        <div class="hidden lg:flex flex-col gap-1.5 flex-1 mt-1">
+          <div class="w-full h-3" style="background-color: var(--blue-cerulean);"></div>
+          <div class="w-full flex-1 min-h-[110px] p-3 flex flex-col justify-between text-right" style="background-color: rgba(13, 21, 28, 0.94); border-left: 8px solid var(--green-seafoam); border-bottom: 1px solid var(--border-subtle);">
+            <div>
+              <p class="font-lcars text-[11px] tracking-widest" style="color: var(--text-muted);">LOCAL CLOCK</p>
+              <p id="clock-display" class="font-lcars text-base font-bold" style="color: var(--blue-ice);">--:--:--</p>
+            </div>
+            <div>
+              <p class="font-lcars text-[11px] tracking-widest" style="color: var(--text-muted);">HISTORY BUFFER</p>
+              <p id="sidebar-history-count" class="font-lcars text-base font-bold" style="color: var(--green-mint);">00 / 12</p>
+            </div>
+          </div>
+          <div class="w-full h-5" style="background-color: var(--blue-soft);"></div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT VIEWPORT -->
+      <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+        <!-- Module Header Card -->
+        <section class="lcars-card p-5 sm:p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-1.5" style="background-color: var(--green-mint);"></div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full font-lcars text-xs font-bold" style="background-color: var(--blue-soft); color: #070b0f;">MODULE 02-NAMES</span>
+            <span class="px-2.5 py-0.5 rounded-full font-lcars text-xs font-bold" style="background-color: rgba(122, 199, 168, 0.18); color: var(--green-mint);">STATUS: ONLINE</span>
+          </div>
+          <h2 class="font-lcars text-2xl sm:text-3xl font-bold mb-1.5" style="color: var(--blue-ice);">
+            Sound-Name Generator
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color: var(--text-muted);">
+            Every name below is assembled from the sounds of English, drawn at random but weighted by how often each one actually turns up in speech — so a schwa shows up far more than a <span class="font-mono-ipa" style="color: var(--green-seafoam);">/ʒ/</span>.
+          </p>
+        </section>
+
+        <!-- Primary Instrument Panel -->
+        <section class="lcars-card p-5 sm:p-8 border-l-8" style="border-left-color: var(--blue-soft);">
+          <!-- Generated Name & IPA Readout -->
+          <div class="text-center mb-6">
+            <p class="font-lcars text-xs font-bold tracking-widest mb-1" style="color: var(--green-seafoam);">ACTIVE PHONEME SYNTHESIS</p>
+            <div id="name" aria-live="polite" class="font-lcars font-bold tracking-wide" style="font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.05; color: var(--text-main);">
+              Ready
+            </div>
+            <div id="ipa" class="font-mono-ipa text-sm sm:text-base mt-2 tracking-wider" style="color: var(--blue-ice); min-height: 1.4em;">
+              press generate to hear one
+            </div>
+          </div>
+
+          <!-- Animated Vertical Phoneme Frequency Bar Chart -->
+          <div class="mb-2">
+            <div class="flex items-center justify-between text-[11px] font-lcars mb-1.5 px-1">
+              <span style="color: var(--text-muted);">RELATIVE SPOKEN FREQUENCY (%)</span>
+              <span style="color: var(--green-mint);">MAX WEIGHT: 8.48%</span>
+            </div>
+            <div class="bars-stage" id="bars" aria-hidden="true"></div>
+          </div>
+
+          <!-- Controls Row -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-7">
+            <div class="lcars-segmented" id="syllableControl" role="group" aria-label="Syllable count">
+              <button type="button" data-n="2">2 syll</button>
+              <button type="button" data-n="3" class="active">3 syll</button>
+              <button type="button" data-n="4">4 syll</button>
+            </div>
+            <button type="button" class="lcars-pill px-7 py-3 text-sm sm:text-base shadow-lg" id="generateBtn" style="background-color: var(--green-mint); color: #070b0f;">
+              Generate Name
+            </button>
+            <button type="button" class="lcars-pill px-6 py-3 text-sm sm:text-base" id="copyBtn" style="background-color: var(--blue-soft); color: #070b0f;">
+              Copy
+            </button>
+          </div>
+        </section>
+
+        <!-- Recently Generated History Buffer -->
+        <section class="lcars-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-lcars text-sm font-bold" style="color: var(--blue-ice);">
+              Recently Generated // Click any chip to reload
+            </h3>
+            <span id="history-count-badge" class="font-lcars text-xs px-2.5 py-0.5 rounded-full" style="background-color: rgba(122, 199, 168, 0.16); color: var(--green-mint);">
+              0 / 12
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2 min-h-[38px]" id="history"></div>
+        </section>
+
+        <!-- Explanatory "How it works" LCARS Info Panel -->
+        <section class="lcars-card p-5 border-l-4" style="border-left-color: var(--green-teal);">
+          <p class="font-lcars text-xs font-bold mb-1.5" style="color: var(--green-seafoam);">
+            TECHNICAL BRIEFING // HOW IT WORKS
+          </p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+            <strong style="color: var(--text-main);">Weighted English Phoneme Pool.</strong> Each name is built syllable by syllable from a weighted pool of English consonant and vowel sounds — the weights are rough, rounded approximations drawn from published counts of how often each sound occurs in spoken English (schwa and <span class="font-mono-ipa">/n/</span>, <span class="font-mono-ipa">/t/</span>, <span class="font-mono-ipa">/r/</span>, <span class="font-mono-ipa">/s/</span> near the top; <span class="font-mono-ipa">/ʒ/</span> and <span class="font-mono-ipa">/ɔɪ/</span> near the bottom). The bar strip shows the relative frequency of each sound in the name just generated. This is a creative and naming-inspiration tool, not a linguistics reference — treat the numbers as illustrative rather than precise.
+          </p>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- BOTTOM LCARS FOOTER BAR -->
+    <footer class="flex items-stretch gap-2 min-h-[60px]">
+      <!-- Bottom-Left Elbow -->
+      <div class="hidden lg:flex w-44 shrink-0 lcars-elbow-bottom-left items-start justify-start p-3 pt-2">
+        <span class="font-lcars text-xs font-bold text-[#070b0f] tracking-widest">HUB-26</span>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-between gap-1.5 min-w-0">
+        <!-- Upper Strip -->
+        <div class="flex items-center gap-1.5 h-3 w-full">
+          <div class="h-full w-20 rounded-l-full lg:rounded-l-none" style="background-color: var(--green-mint);"></div>
+          <div class="h-full flex-1" style="background-color: var(--green-teal);"></div>
+          <div class="h-full w-16 sm:w-28 rounded-r-full" style="background-color: var(--blue-soft);"></div>
+        </div>
+
+        <!-- Lower Footer Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-r-full lg:rounded-l-none rounded-l-full" style="background: linear-gradient(90deg, var(--bg-panel), var(--bg-panel-elevated)); border: 1px solid var(--border-subtle);">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-lcars">
+            <a href="index.html" class="hover:underline" style="color: var(--blue-ice);">01-HOME</a>
+            <span style="color: var(--blue-soft);">02-NAMES</span>
+            <a href="index.html" class="hover:underline" style="color: var(--green-seafoam);">            <a href="NPC.html" class="hover:underline" style="color: var(--green-seafoam);">03-NPC</a>
+</a>
+          </div>
+          <button type="button" onclick="openVenmoModal()" class="lcars-pill px-4 py-1.5 text-xs sm:text-sm" style="background-color: var(--green-mint); color: #070b0f;">
+            ☕ Buy Me a Coffee (Venmo)
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL 04-FUEL: VENMO DONATION MODAL                   -->
+  <!-- ===================================================== -->
+  <div id="venmo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="lcars-card w-full max-w-md p-6 relative border-t-8" style="border-top-color: var(--green-mint);" role="dialog" aria-modal="true" aria-labelledby="venmo-modal-title">
+      <button type="button" onclick="closeVenmoModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full font-bold flex items-center justify-center transition hover:brightness-125" style="background-color: #243342; color: var(--blue-ice);">
+        &times;
+      </button>
+
+      <div class="mb-4 pr-8">
+        <span class="font-lcars text-xs font-bold" style="color: var(--blue-soft);">MODULE 04-FUEL // OPTIONAL SUPPORT</span>
+        <h3 id="venmo-modal-title" class="font-lcars text-2xl font-bold leading-tight mt-0.5" style="color: var(--green-mint);">
+          SUPPORT // REPLICATOR RATION: COFFEE
+        </h3>
+      </div>
+
+      <p class="text-sm mb-4" style="color: var(--text-muted);">
+        Enjoying the Sound-Name Generator or Daggerheart NPC Generator? Tips help keep these free tools updated and fueled with coffee.
+      </p>
+
+      <!-- QR Code Placeholder Frame -->
+      <div class="bg-white rounded-2xl p-4 w-52 h-52 mx-auto mb-4 flex flex-col items-center justify-center shadow-inner border-4" style="border-color: var(--blue-soft);">
+        <svg viewBox="0 0 100 100" class="w-36 h-36" aria-label="Venmo QR Code Placeholder">
+          <rect x="0" y="0" width="100" height="100" fill="#ffffff"/>
+          <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0b1219" stroke-width="6"/>
+          <rect x="14" y="14" width="10" height="10" fill="#0b1219"/>
+          <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0b1219" stroke-width="6"/>
+          <rect x="76" y="14" width="10" height="10" fill="#0b1219"/>
+          <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0b1219" stroke-width="6"/>
+          <rect x="14" y="76" width="10" height="10" fill="#0b1219"/>
+          <rect x="42" y="8" width="8" height="8" fill="#5689a8"/>
+          <rect x="52" y="18" width="8" height="8" fill="#0b1219"/>
+          <rect x="42" y="34" width="16" height="8" fill="#0b1219"/>
+          <rect x="10" y="42" width="14" height="8" fill="#0b1219"/>
+          <rect x="30" y="48" width="12" height="12" fill="#5ca388"/>
+          <rect x="48" y="48" width="10" height="10" fill="#0b1219"/>
+          <rect x="66" y="42" width="12" height="12" fill="#0b1219"/>
+          <rect x="82" y="48" width="10" height="16" fill="#5689a8"/>
+          <rect x="42" y="68" width="10" height="10" fill="#0b1219"/>
+          <rect x="58" y="64" width="12" height="12" fill="#5ca388"/>
+          <rect x="76" y="76" width="16" height="16" fill="#0b1219"/>
+          <rect x="44" y="84" width="18" height="8" fill="#5689a8"/>
+        </svg>
+        <span class="text-[10px] font-bold tracking-wide text-slate-600 mt-1">Swap: assets/venmo-qr.png</span>
+      </div>
+
+      <div class="text-center mb-4">
+        <p class="font-lcars text-lg font-bold tracking-wider" style="color: var(--blue-ice);">@YOUR_VENMO_HANDLE</p>
+        <p class="text-[11px]" style="color: var(--text-muted);">Replace the placeholder handle in the link below with your Venmo username.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a href="https://account.venmo.com/u/YOUR_VENMO_HANDLE" target="_blank" rel="noopener noreferrer" class="lcars-pill px-5 py-3 text-sm flex-1 text-center" style="background-color: var(--blue-soft); color: #070b0f;">
+          Open Venmo App / Web
+        </a>
+        <button type="button" onclick="closeVenmoModal()" class="lcars-pill px-5 py-3 text-sm" style="background-color: #243342; color: var(--blue-ice);">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. LCARS UTILITIES: CLOCK, STARDATE, TOAST & VENMO MODAL
+    // =========================================================
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function openVenmoModal() {
+      const modal = document.getElementById('venmo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVenmoModal() {
+      const modal = document.getElementById('venmo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('sidebar-coffee-btn').addEventListener('click', openVenmoModal);
+    document.getElementById('venmo-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'venmo-modal') closeVenmoModal();
+    });
+
+    function updateStardate() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = now - start;
+      const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const stardate = `${now.getFullYear() - 1900}${String(dayOfYear).padStart(3, '0')}.${Math.floor(now.getHours() / 2.4)}`;
+      const sdEl = document.getElementById('stardate-display');
+      if (sdEl) sdEl.textContent = stardate;
+
+      const clkEl = document.getElementById('clock-display');
+      if (clkEl) clkEl.textContent = now.toTimeString().split(' ')[0];
+    }
+    updateStardate();
+    setInterval(updateStardate, 1000);
+
+    // =========================================================
+    // 2. PHONEME FREQUENCY ENGINE (ORIGINAL LOGIC INTACT)
+    // =========================================================
+    const CONSONANTS = [
+      { ipa: 'n', sp: 'n', w: 7.24 },
+      { ipa: 't', sp: 't', w: 7.13 },
+      { ipa: 'r', sp: 'r', w: 6.94 },
+      { ipa: 's', sp: 's', w: 6.32 },
+      { ipa: 'd', sp: 'd', w: 5.31 },
+      { ipa: 'l', sp: 'l', w: 5.07 },
+      { ipa: 'm', sp: 'm', w: 4.75 },
+      { ipa: 'k', sp: 'k', w: 4.06 },
+      { ipa: 'ð', sp: 'th', w: 3.98 },
+      { ipa: 'z', sp: 'z', w: 2.86 },
+      { ipa: 'w', sp: 'w', w: 2.81, coda: false },
+      { ipa: 'h', sp: 'h', w: 2.16, coda: false },
+      { ipa: 'v', sp: 'v', w: 2.00 },
+      { ipa: 'b', sp: 'b', w: 1.98 },
+      { ipa: 'f', sp: 'f', w: 1.79 },
+      { ipa: 'p', sp: 'p', w: 1.78 },
+      { ipa: 'g', sp: 'g', w: 1.05 },
+      { ipa: 'ŋ', sp: 'ng', w: 1.03, onset: false },
+      { ipa: 'ʃ', sp: 'sh', w: 0.96 },
+      { ipa: 'j', sp: 'y', w: 0.88, coda: false },
+      { ipa: 'tʃ', sp: 'ch', w: 0.61 },
+      { ipa: 'dʒ', sp: 'j', w: 0.60 },
+      { ipa: 'θ', sp: 'th', w: 0.52 },
+      { ipa: 'ʒ', sp: 'zh', w: 0.10, onset: false }
+    ];
+
+    const VOWELS = [
+      { ipa: 'ə', sp: 'a', w: 8.48 },
+      { ipa: 'ɪ', sp: 'i', w: 6.32 },
+      { ipa: 'æ', sp: 'a', w: 3.93 },
+      { ipa: 'ɑ', sp: 'ah', w: 2.35 },
+      { ipa: 'ɛ', sp: 'e', w: 2.19 },
+      { ipa: 'oʊ', sp: 'oh', w: 1.64 },
+      { ipa: 'i', sp: 'ee', w: 1.65 },
+      { ipa: 'ʌ', sp: 'u', w: 1.87 },
+      { ipa: 'eɪ', sp: 'ay', w: 1.71 },
+      { ipa: 'ɜr', sp: 'er', w: 1.55 },
+      { ipa: 'aɪ', sp: 'y', w: 1.53 },
+      { ipa: 'u', sp: 'oo', w: 1.36 },
+      { ipa: 'ɔ', sp: 'aw', w: 1.20 },
+      { ipa: 'ʊ', sp: 'oo', w: 0.89 },
+      { ipa: 'aʊ', sp: 'ow', w: 0.35 },
+      { ipa: 'ɔɪ', sp: 'oy', w: 0.09 }
+    ];
+
+    const CLUSTERS = [
+      { ipa: 'br', sp: 'br', w: 1.4 }, { ipa: 'tr', sp: 'tr', w: 1.4 }, { ipa: 'st', sp: 'st', w: 1.6 },
+      { ipa: 'kr', sp: 'cr', w: 1.3 }, { ipa: 'pr', sp: 'pr', w: 1.3 }, { ipa: 'dr', sp: 'dr', w: 1.2 },
+      { ipa: 'gr', sp: 'gr', w: 1.0 }, { ipa: 'fr', sp: 'fr', w: 1.1 }, { ipa: 'bl', sp: 'bl', w: 1.0 },
+      { ipa: 'kl', sp: 'cl', w: 1.0 }, { ipa: 'fl', sp: 'fl', w: 0.9 }, { ipa: 'sp', sp: 'sp', w: 0.9 },
+      { ipa: 'pl', sp: 'pl', w: 0.8 }, { ipa: 'sl', sp: 'sl', w: 0.7 }, { ipa: 'sw', sp: 'sw', w: 0.6 },
+      { ipa: 'gl', sp: 'gl', w: 0.6 }, { ipa: 'sm', sp: 'sm', w: 0.5 }, { ipa: 'sn', sp: 'sn', w: 0.5 },
+      { ipa: 'θr', sp: 'thr', w: 0.5 }, { ipa: 'tw', sp: 'tw', w: 0.4 }, { ipa: 'ʃr', sp: 'shr', w: 0.3 }
+    ];
+
+    const onsetConsonants = CONSONANTS.filter(c => c.onset !== false);
+    const codaConsonants = CONSONANTS.filter(c => c.coda !== false);
+    const MAX_WEIGHT = 8.48;
+
+    function pick(pool) {
+      const total = pool.reduce((s, x) => s + x.w, 0);
+      let r = Math.random() * total;
+      for (const item of pool) {
+        r -= item.w;
+        if (r <= 0) return item;
+      }
+      return pool[pool.length - 1];
+    }
+
+    function buildSyllable(isFinal) {
+      const segments = [];
+      let text = '';
+      const onsetRoll = Math.random();
+      if (onsetRoll < 0.85) {
+        const useCluster = Math.random() < 0.14;
+        const c = useCluster ? pick(CLUSTERS) : pick(onsetConsonants);
+        text += c.sp;
+        segments.push({ ipa: c.ipa, sp: c.sp, w: c.w });
+      }
+      const v = pick(VOWELS);
+      text += v.sp;
+      segments.push({ ipa: v.ipa, sp: v.sp, w: v.w });
+      const codaChance = isFinal ? 0.5 : 0.4;
+      if (Math.random() < codaChance) {
+        const c = pick(codaConsonants);
+        text += c.sp;
+        segments.push({ ipa: c.ipa, sp: c.sp, w: c.w });
+      }
+      return { text, segments };
+    }
+
+    function cleanup(text) {
+      text = text.replace(/(.)\1{2,}/g, '$1$1');
+      text = text.replace(/([a-z])\1$/i, '$1');
+      return text;
+    }
+
+    function generateName(n) {
+      let text = '';
+      let segments = [];
+      for (let i = 0; i < n; i++) {
+        const syll = buildSyllable(i === n - 1);
+        text += syll.text;
+        segments = segments.concat(syll.segments);
+      }
+      text = cleanup(text);
+      text = text.charAt(0).toUpperCase() + text.slice(1);
+      return { name: text, segments };
+    }
+
+    const nameEl = document.getElementById('name');
+    const ipaEl = document.getElementById('ipa');
+    const barsEl = document.getElementById('bars');
+    const historyEl = document.getElementById('history');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const syllableControl = document.getElementById('syllableControl');
+    const historyCountBadge = document.getElementById('history-count-badge');
+    const sidebarHistoryCount = document.getElementById('sidebar-history-count');
+
+    let syllableCount = 3;
+    let history = [];
+    let currentName = '';
+
+    function renderBars(segments) {
+      barsEl.innerHTML = '';
+      segments.forEach(s => {
+        const pct = Math.max(10, (s.w / MAX_WEIGHT) * 100);
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+
+        const track = document.createElement('div');
+        track.className = 'bar-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill';
+        // Soft blue to soft green LCARS accent mix
+        fill.style.background = `color-mix(in srgb, var(--green-mint) ${pct}%, var(--blue-soft))`;
+
+        track.appendChild(fill);
+
+        const label = document.createElement('label');
+        label.textContent = s.sp;
+
+        const small = document.createElement('small');
+        small.textContent = s.w.toFixed(1) + '%';
+
+        bar.appendChild(track);
+        bar.appendChild(label);
+        bar.appendChild(small);
+        barsEl.appendChild(bar);
+
+        requestAnimationFrame(() => {
+          fill.style.height = pct + '%';
+        });
+      });
+    }
+
+    function renderResult(result) {
+      nameEl.textContent = result.name;
+      ipaEl.textContent = result.segments.map(s => '/' + s.ipa + '/').join(' ');
+      renderBars(result.segments);
+      currentName = result.name;
+    }
+
+    function addToHistory(result) {
+      history.unshift(result);
+      if (history.length > 12) history.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyEl.innerHTML = '';
+      history.forEach(r => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'history-chip';
+        chip.textContent = r.name;
+        chip.addEventListener('click', () => {
+          renderResult(r);
+          showToast(`LOADED: ${r.name.toUpperCase()}`);
+        });
+        historyEl.appendChild(chip);
+      });
+      const countText = `${String(history.length).padStart(2, '0')} / 12`;
+      if (historyCountBadge) historyCountBadge.textContent = `${history.length} / 12`;
+      if (sidebarHistoryCount) sidebarHistoryCount.textContent = countText;
+    }
+
+    function handleGenerate() {
+      const result = generateName(syllableCount);
+      renderResult(result);
+      addToHistory(result);
+    }
+
+    function copyToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const original = copyBtn.textContent;
+        copyBtn.textContent = 'Copied';
+        showToast(`COPIED: ${text.toUpperCase()}`);
+        setTimeout(() => { copyBtn.textContent = original; }, 1200);
+      } catch (e) {
+        copyBtn.textContent = 'Select & copy manually';
+        showToast('COPY FAILED');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    generateBtn.addEventListener('click', handleGenerate);
+
+    copyBtn.addEventListener('click', () => {
+      if (!currentName) return;
+      copyToClipboard(currentName);
+    });
+
+    syllableControl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      syllableControl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      syllableCount = parseInt(btn.dataset.n, 10);
+    });
+
+    // Generate initial sample on load
+    handleGenerate();
+  </script>
+</body>
+</html>

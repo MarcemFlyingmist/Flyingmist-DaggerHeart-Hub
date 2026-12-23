@@ -25,9 +25,7 @@
       --border-subtle: rgba(127, 179, 213, 0.22);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -94,6 +92,7 @@
       transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
       cursor: pointer;
       border: none;
+      text-decoration: none;
     }
 
     .lcars-pill:hover {
@@ -106,6 +105,8 @@
     }
 
     .lcars-nav-btn {
+      display: flex;
+      align-items: center;
       width: 100%;
       justify-content: flex-end;
       padding: 0.85rem 1.1rem;
@@ -113,6 +114,9 @@
       color: #070b0f;
       font-size: 0.98rem;
       position: relative;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
 
     @media (min-width: 1024px) {
@@ -132,7 +136,6 @@
       outline-offset: -2px;
     }
 
-    /* Panels & Framing */
     .lcars-card {
       background: linear-gradient(160deg, rgba(22, 33, 44, 0.94), rgba(13, 20, 27, 0.96));
       border: 1px solid var(--border-subtle);
@@ -140,60 +143,15 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .lcars-input, .lcars-select {
-      background-color: #0b1219;
-      color: var(--text-main);
-      border: 1px solid rgba(127, 179, 213, 0.4);
-      border-radius: 10px;
-      padding: 0.65rem 0.85rem;
-      font-family: 'Roboto Condensed', sans-serif;
-      font-size: 0.95rem;
-      width: 100%;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .lcars-input:focus, .lcars-select:focus {
-      outline: none;
-      border-color: var(--green-mint);
-      box-shadow: 0 0 0 3px rgba(130, 224, 170, 0.2);
-    }
-
-    /* View transitions */
-    .view-section {
-      display: none;
-      animation: fadeSlideIn 0.22s ease-out;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Subtle scanline accent */
     .scanline-bg {
       background-image: radial-gradient(rgba(127, 179, 213, 0.06) 1px, transparent 0);
       background-size: 24px 24px;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0a0f14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #3d637d;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #7fb3d5;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f14; }
+    ::-webkit-scrollbar-thumb { background: #3d637d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7fb3d5; }
   </style>
 </head>
 <body class="scanline-bg min-h-screen flex flex-col">
@@ -210,14 +168,11 @@
 
     <!-- TOP LCARS HEADER BAR -->
     <header class="flex items-stretch gap-2 min-h-[76px]">
-      <!-- Top-Left Elbow -->
       <div class="hidden lg:flex w-44 shrink-0 lcars-elbow-top-left items-end justify-start p-3 pb-2">
         <span class="font-lcars text-xs font-bold text-[#070b0f] tracking-widest">SYS-47</span>
       </div>
 
-      <!-- Header Content & Segmented Bars -->
       <div class="flex-1 flex flex-col justify-between gap-1.5 min-w-0">
-        <!-- Upper Title Row -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-r-full lg:rounded-l-none rounded-l-full" style="background: linear-gradient(90deg, #101820, #16212c); border: 1px solid var(--border-subtle);">
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-3 h-3 rounded-full shrink-0 animate-pulse" style="background-color: var(--green-mint);"></span>
@@ -236,7 +191,6 @@
           </div>
         </div>
 
-        <!-- Lower Color Block Strip -->
         <div class="flex items-center gap-1.5 h-3.5 w-full">
           <div class="h-full w-16 sm:w-28 rounded-l-full lg:rounded-l-none" style="background-color: var(--blue-cerulean);"></div>
           <div class="h-full flex-1" style="background-color: var(--blue-soft);"></div>
@@ -251,15 +205,15 @@
 
       <!-- LEFT LCARS NAVIGATION COLUMN -->
       <aside class="w-full lg:w-44 shrink-0 flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
-        <button type="button" data-view="home" class="lcars-nav-btn font-lcars font-bold active shrink-0 lg:shrink" style="background-color: var(--blue-ice);">
+        <a href="index.html" class="lcars-nav-btn font-lcars font-bold active shrink-0 lg:shrink" style="background-color: var(--blue-ice);" aria-current="page">
           <span>01-HOME</span>
-        </button>
-        <button type="button" data-view="names" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--blue-soft);">
+        </a>
+        <a href="Sound-Name%20Generator%20%E2%80%94%20LCARS%20Phoneme%20Frequency%20Engine.html" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--blue-soft);">
           <span>02-NAMES</span>
-        </button>
-        <button type="button" data-view="npc" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--green-teal);">
+        </a>
+        <a href="NPC.html" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--green-teal);">
           <span>03-NPC</span>
-        </button>
+        </a>
         <button type="button" id="sidebar-coffee-btn" class="lcars-nav-btn font-lcars font-bold shrink-0 lg:shrink" style="background-color: var(--green-mint);">
           <span>04-FUEL ☕</span>
         </button>
@@ -273,8 +227,8 @@
               <p id="clock-display" class="font-lcars text-base font-bold" style="color: var(--blue-ice);">--:--:--</p>
             </div>
             <div>
-              <p class="font-lcars text-[11px] tracking-widest" style="color: var(--text-muted);">SAVED NPCs</p>
-              <p id="sidebar-roster-count" class="font-lcars text-base font-bold" style="color: var(--green-mint);">00</p>
+              <p class="font-lcars text-[11px] tracking-widest" style="color: var(--text-muted);">HUB STATUS</p>
+              <p class="font-lcars text-base font-bold" style="color: var(--green-mint);">LINKED</p>
             </div>
           </div>
           <div class="w-full h-5" style="background-color: var(--blue-soft);"></div>
@@ -283,11 +237,7 @@
 
       <!-- MAIN CONTENT VIEWPORT -->
       <main class="flex-1 min-w-0 flex flex-col gap-4">
-
-        <!-- ===================================================== -->
-        <!-- VIEW 01: HOME DASHBOARD                               -->
-        <!-- ===================================================== -->
-        <section id="view-home" class="view-section active space-y-5">
+        <section class="space-y-5">
           <!-- Welcome Console Panel -->
           <div class="lcars-card p-5 sm:p-7 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-36 h-1.5" style="background-color: var(--green-mint);"></div>
@@ -299,13 +249,13 @@
               UNIFIED CAMPAIGN &amp; CHARACTER UTILITIES
             </h2>
             <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color: var(--text-muted);">
-              Welcome to the consolidated <strong style="color: var(--text-main);">FLYINGMIST Utility Hub</strong>. Both the Random Name Generator and the Daggerheart NPC Generator are integrated into a single responsive LCARS interface designed for fast prep and live-session improvisation. Click any module below or use the left elbow navigation bar to switch consoles instantaneously.
+              Welcome to the <strong style="color: var(--text-main);">FLYINGMIST Utility Hub</strong>. Choose a module below or use the left elbow navigation bar to switch between the Sound-Name Generator and the Daggerheart NPC Generator.
             </p>
           </div>
 
           <!-- Two Launch Cards -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Card 1: Random Name Generator -->
+            <!-- Card 1: Sound-Name Generator -->
             <article class="lcars-card p-5 sm:p-6 flex flex-col justify-between gap-5 border-t-4" style="border-top-color: var(--blue-soft);">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -314,15 +264,15 @@
                     <span class="w-2 h-2 rounded-full" style="background-color: var(--green-mint);"></span>ONLINE
                   </span>
                 </div>
-                <h3 class="font-lcars text-2xl font-bold" style="color: var(--text-main);">Random Name Generator</h3>
+                <h3 class="font-lcars text-2xl font-bold" style="color: var(--text-main);">Sound-Name Generator</h3>
                 <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
-                  Generate Fantasy, Sci-Fi/Starfleet, Dwarf/Stout, Elf/Fey, Tavern/Location, and Modern/Human names with tone/gender bias, batch generation (1–20), optional starting letters, and single-click copy-to-clipboard pills.
+                  Assemble names syllable by syllable from weighted English phoneme frequencies, complete with IPA transcription, animated frequency bars, syllable count controls, and history chips.
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-                <button type="button" data-view-jump="names" class="lcars-pill px-5 py-2.5 text-sm flex-1" style="background-color: var(--blue-soft); color: #070b0f;">
-                  Launch Name Generator →
-                </button>
+                <a href="Sound-Name%20Generator%20%E2%80%94%20LCARS%20Phoneme%20Frequency%20Engine.html" class="lcars-pill px-5 py-2.5 text-sm flex-1" style="background-color: var(--blue-soft); color: #070b0f;">
+                  Launch Sound-Name Generator →
+                </a>
               </div>
             </article>
 
@@ -337,13 +287,13 @@
                 </div>
                 <h3 class="font-lcars text-2xl font-bold" style="color: var(--text-main);">Daggerheart NPC Generator</h3>
                 <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
-                  Build full Daggerheart-ready NPC dossiers complete with Name, Ancestry, Role/Archetype, Appearance, Personality, Motivation, Secret/Plot Hook, GM Quote, and Tier Difficulty hints. Includes field rerolls, Markdown export, and a local Roster.
+                  Conjure a stranger for your table with ancestry, gender, age, build, face, attire, and demeanor drawn from Daggerheart SRD 1.0 data.
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-                <button type="button" data-view-jump="npc" class="lcars-pill px-5 py-2.5 text-sm flex-1" style="background-color: var(--green-teal); color: #070b0f;">
+                <a href="NPC.html" class="lcars-pill px-5 py-2.5 text-sm flex-1" style="background-color: var(--green-teal); color: #070b0f;">
                   Launch NPC Generator →
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -366,272 +316,27 @@
             </div>
           </div>
         </section>
-
-        <!-- ===================================================== -->
-        <!-- VIEW 02: RANDOM NAME GENERATOR                        -->
-        <!-- ===================================================== -->
-        <section id="view-names" class="view-section space-y-4">
-          <div class="lcars-card p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
-              <div>
-                <span class="font-lcars text-xs font-bold" style="color: var(--blue-soft);">MODULE 02-NAMES</span>
-                <h2 class="font-lcars text-2xl font-bold" style="color: var(--blue-ice);">Random Name Generator</h2>
-              </div>
-              <span class="text-xs" style="color: var(--text-muted);">Click any generated name pill to copy it</span>
-            </div>
-
-            <!-- Controls Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-              <div>
-                <label for="name-category" class="block font-lcars text-xs mb-1" style="color: var(--blue-ice);">Category / Style</label>
-                <select id="name-category" class="lcars-select">
-                  <option value="fantasy">Fantasy</option>
-                  <option value="scifi">Sci-Fi / Starfleet</option>
-                  <option value="dwarf">Dwarf / Stout</option>
-                  <option value="elf">Elf / Fey</option>
-                  <option value="tavern">Tavern / Location</option>
-                  <option value="modern">Human / Modern</option>
-                </select>
-              </div>
-              <div>
-                <label for="name-tone" class="block font-lcars text-xs mb-1" style="color: var(--blue-ice);">Gender / Tone Bias</label>
-                <select id="name-tone" class="lcars-select">
-                  <option value="any">Any</option>
-                  <option value="feminine">Feminine</option>
-                  <option value="masculine">Masculine</option>
-                  <option value="neutral">Neutral / Place</option>
-                </select>
-              </div>
-              <div>
-                <label for="name-count" class="block font-lcars text-xs mb-1" style="color: var(--blue-ice);">Batch Count</label>
-                <select id="name-count" class="lcars-select">
-                  <option value="1">1 Name</option>
-                  <option value="5">5 Names</option>
-                  <option value="10" selected>10 Names</option>
-                  <option value="20">20 Names</option>
-                </select>
-              </div>
-              <div>
-                <label for="name-prefix" class="block font-lcars text-xs mb-1" style="color: var(--blue-ice);">Starts With (Optional)</label>
-                <input id="name-prefix" type="text" maxlength="4" placeholder="e.g. A, Th, Ka" class="lcars-input" />
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap gap-2.5">
-              <button type="button" id="btn-generate-names" class="lcars-pill px-6 py-2.5 text-sm" style="background-color: var(--blue-soft); color: #070b0f;">
-                Generate Names
-              </button>
-              <button type="button" id="btn-copy-all-names" class="lcars-pill px-5 py-2.5 text-sm" style="background-color: var(--green-teal); color: #070b0f;">
-                Copy All
-              </button>
-              <button type="button" id="btn-clear-names" class="lcars-pill px-5 py-2.5 text-sm" style="background-color: #243342; color: var(--blue-ice);">
-                Clear Log
-              </button>
-            </div>
-          </div>
-
-          <!-- Output Grid -->
-          <div class="lcars-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-lcars text-sm font-bold" style="color: var(--green-seafoam);">OUTPUT LOG</h3>
-              <span id="names-count-badge" class="font-lcars text-xs px-2.5 py-0.5 rounded-full" style="background-color: rgba(127, 179, 213, 0.16); color: var(--blue-ice);">0 ENTRIES</span>
-            </div>
-            <div id="names-output" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 min-h-[120px]">
-              <p class="text-sm col-span-full py-8 text-center" style="color: var(--text-muted);">
-                Press <strong>GENERATE NAMES</strong> to populate the LCARS output log.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- VIEW 03: DAGGERHEART NPC GENERATOR                    -->
-        <!-- ===================================================== -->
-        <section id="view-npc" class="view-section space-y-4">
-          <!-- Controls Card -->
-          <div class="lcars-card p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
-              <div>
-                <span class="font-lcars text-xs font-bold" style="color: var(--green-teal);">MODULE 03-NPC</span>
-                <h2 class="font-lcars text-2xl font-bold" style="color: var(--green-seafoam);">Daggerheart NPC Generator</h2>
-              </div>
-              <span class="text-xs" style="color: var(--text-muted);">Generate, reroll fields, copy Markdown, or save to Roster</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-              <div>
-                <label for="npc-ancestry" class="block font-lcars text-xs mb-1" style="color: var(--green-seafoam);">Ancestry</label>
-                <select id="npc-ancestry" class="lcars-select">
-                  <option value="Any">Any Ancestry</option>
-                  <option value="Human">Human</option>
-                  <option value="Elf">Elf</option>
-                  <option value="Dwarf">Dwarf</option>
-                  <option value="Clank">Clank</option>
-                  <option value="Faerie">Faerie</option>
-                  <option value="Fungril">Fungril</option>
-                  <option value="Giant">Giant</option>
-                  <option value="Goblin">Goblin</option>
-                  <option value="Halfling">Halfling</option>
-                  <option value="Katari">Katari</option>
-                  <option value="Orc">Orc</option>
-                  <option value="Ribbet">Ribbet</option>
-                  <option value="Simiah">Simiah</option>
-                </select>
-              </div>
-              <div>
-                <label for="npc-role" class="block font-lcars text-xs mb-1" style="color: var(--green-seafoam);">Role / Archetype</label>
-                <select id="npc-role" class="lcars-select">
-                  <option value="Any">Any Role</option>
-                  <option value="Merchant">Merchant</option>
-                  <option value="Guard/Soldier">Guard/Soldier</option>
-                  <option value="Scholar">Scholar</option>
-                  <option value="Rogue/Informant">Rogue/Informant</option>
-                  <option value="Noble/Leader">Noble/Leader</option>
-                  <option value="Artisan">Artisan</option>
-                  <option value="Mystic/Healer">Mystic/Healer</option>
-                  <option value="Traveler">Traveler</option>
-                </select>
-              </div>
-              <div>
-                <label for="npc-tier" class="block font-lcars text-xs mb-1" style="color: var(--green-seafoam);">Tier / Power Level</label>
-                <select id="npc-tier" class="lcars-select">
-                  <option value="1">Tier 1 - Local</option>
-                  <option value="2">Tier 2 - Notable</option>
-                  <option value="3">Tier 3 - Renowned</option>
-                  <option value="4">Tier 4 - Legendary</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2.5">
-              <button type="button" id="btn-generate-npc" class="lcars-pill px-6 py-2.5 text-sm" style="background-color: var(--green-mint); color: #070b0f;">
-                Generate NPC
-              </button>
-              <button type="button" id="btn-copy-dossier" class="lcars-pill px-5 py-2.5 text-sm" style="background-color: var(--blue-soft); color: #070b0f;">
-                Copy Dossier (Markdown)
-              </button>
-              <button type="button" id="btn-save-npc" class="lcars-pill px-5 py-2.5 text-sm" style="background-color: var(--green-teal); color: #070b0f;">
-                Save to Roster
-              </button>
-            </div>
-          </div>
-
-          <!-- Active NPC Dossier Card -->
-          <div id="npc-dossier-card" class="lcars-card p-5 sm:p-6 border-l-8" style="border-left-color: var(--green-mint);">
-            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-white/10">
-              <div>
-                <p class="font-lcars text-xs font-bold mb-1" style="color: var(--blue-soft);">PERSONNEL DOSSIER // READY</p>
-                <h3 id="dossier-name" class="font-lcars text-2xl sm:text-3xl font-bold" style="color: var(--text-main);">—</h3>
-                <p id="dossier-epithet" class="text-sm italic" style="color: var(--green-seafoam);">Press Generate NPC to create a dossier</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span id="dossier-ancestry-badge" class="font-lcars text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(127, 179, 213, 0.2); color: var(--blue-ice);">Ancestry</span>
-                <span id="dossier-role-badge" class="font-lcars text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(115, 198, 182, 0.2); color: var(--green-seafoam);">Role</span>
-                <span id="dossier-tier-badge" class="font-lcars text-xs font-bold px-3 py-1 rounded-full" style="background-color: rgba(130, 224, 170, 0.2); color: var(--green-mint);">Tier 1</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
-              <!-- Appearance -->
-              <div class="p-3.5 rounded-xl bg-[#0b1219] border border-white/10 flex flex-col justify-between gap-2">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-lcars text-xs font-bold" style="color: var(--blue-ice);">Physical Appearance / Mark</span>
-                    <button type="button" data-reroll="appearance" class="text-[11px] font-lcars px-2 py-0.5 rounded-full hover:brightness-125" style="background-color: rgba(127,179,213,0.2); color: var(--blue-ice);">Reroll</button>
-                  </div>
-                  <p id="dossier-appearance" style="color: var(--text-main);">—</p>
-                </div>
-              </div>
-
-              <!-- Personality -->
-              <div class="p-3.5 rounded-xl bg-[#0b1219] border border-white/10 flex flex-col justify-between gap-2">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-lcars text-xs font-bold" style="color: var(--blue-ice);">Personality &amp; Demeanor</span>
-                    <button type="button" data-reroll="personality" class="text-[11px] font-lcars px-2 py-0.5 rounded-full hover:brightness-125" style="background-color: rgba(127,179,213,0.2); color: var(--blue-ice);">Reroll</button>
-                  </div>
-                  <p id="dossier-personality" style="color: var(--text-main);">—</p>
-                </div>
-              </div>
-
-              <!-- Motivation -->
-              <div class="p-3.5 rounded-xl bg-[#0b1219] border border-white/10 flex flex-col justify-between gap-2">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-lcars text-xs font-bold" style="color: var(--green-seafoam);">Goal / Motivation</span>
-                    <button type="button" data-reroll="motivation" class="text-[11px] font-lcars px-2 py-0.5 rounded-full hover:brightness-125" style="background-color: rgba(115,198,182,0.2); color: var(--green-seafoam);">Reroll</button>
-                  </div>
-                  <p id="dossier-motivation" style="color: var(--text-main);">—</p>
-                </div>
-              </div>
-
-              <!-- Secret -->
-              <div class="p-3.5 rounded-xl bg-[#0b1219] border border-white/10 flex flex-col justify-between gap-2">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-lcars text-xs font-bold" style="color: var(--green-mint);">Secret / Plot Hook</span>
-                    <button type="button" data-reroll="secret" class="text-[11px] font-lcars px-2 py-0.5 rounded-full hover:brightness-125" style="background-color: rgba(130,224,170,0.2); color: var(--green-mint);">Reroll</button>
-                  </div>
-                  <p id="dossier-secret" style="color: var(--text-main);">—</p>
-                </div>
-              </div>
-
-              <!-- GM Quote -->
-              <div class="p-3.5 rounded-xl bg-[#0b1219] border border-white/10 md:col-span-2">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="font-lcars text-xs font-bold" style="color: var(--blue-ice);">Quick GM Quote / Catchphrase</span>
-                  <button type="button" data-reroll="quote" class="text-[11px] font-lcars px-2 py-0.5 rounded-full hover:brightness-125" style="background-color: rgba(127,179,213,0.2); color: var(--blue-ice);">Reroll</button>
-                </div>
-                <p id="dossier-quote" class="italic" style="color: var(--blue-ice);">—</p>
-              </div>
-
-              <!-- Tier Stat Note -->
-              <div class="p-3.5 rounded-xl bg-[#0f1c26] border border-white/10 md:col-span-2 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span class="font-lcars text-xs font-bold" style="color: var(--green-mint);">Combat / Narrative Tier Note</span>
-                  <p id="dossier-tier-note" class="text-xs sm:text-sm" style="color: var(--text-muted);">—</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Saved Roster Drawer -->
-          <div class="lcars-card p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 class="font-lcars text-lg font-bold" style="color: var(--blue-ice);">Saved NPC Roster <span id="roster-count-label" class="text-sm" style="color: var(--green-mint);">(0)</span></h3>
-              <button type="button" id="btn-clear-roster" class="text-xs font-lcars px-3 py-1 rounded-full" style="background-color: #243342; color: var(--blue-ice);">Clear Roster</button>
-            </div>
-            <div id="npc-roster-list" class="space-y-2">
-              <p class="text-sm py-3 text-center" style="color: var(--text-muted);">No NPCs saved yet. Click <strong>Save to Roster</strong> to store generated characters in your browser.</p>
-            </div>
-          </div>
-        </section>
-
       </main>
     </div>
 
     <!-- BOTTOM LCARS FOOTER BAR -->
     <footer class="flex items-stretch gap-2 min-h-[60px]">
-      <!-- Bottom-Left Elbow -->
       <div class="hidden lg:flex w-44 shrink-0 lcars-elbow-bottom-left items-start justify-start p-3 pt-2">
         <span class="font-lcars text-xs font-bold text-[#070b0f] tracking-widest">HUB-26</span>
       </div>
 
       <div class="flex-1 flex flex-col justify-between gap-1.5 min-w-0">
-        <!-- Upper Strip -->
         <div class="flex items-center gap-1.5 h-3 w-full">
           <div class="h-full w-20 rounded-l-full lg:rounded-l-none" style="background-color: var(--green-mint);"></div>
           <div class="h-full flex-1" style="background-color: var(--green-teal);"></div>
           <div class="h-full w-16 sm:w-28 rounded-r-full" style="background-color: var(--blue-soft);"></div>
         </div>
 
-        <!-- Lower Footer Actions -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-r-full lg:rounded-l-none rounded-l-full" style="background: linear-gradient(90deg, #101820, #16212c); border: 1px solid var(--border-subtle);">
           <div class="flex flex-wrap items-center gap-3 text-xs font-lcars">
-            <button type="button" data-view-jump="home" class="hover:underline" style="color: var(--blue-ice);">01-HOME</button>
-            <button type="button" data-view-jump="names" class="hover:underline" style="color: var(--blue-soft);">02-NAMES</button>
-            <button type="button" data-view-jump="npc" class="hover:underline" style="color: var(--green-seafoam);">03-NPC</button>
+            <a href="index.html" class="hover:underline" style="color: var(--blue-ice);">01-HOME</a>
+            <a href="Sound-Name%20Generator%20%E2%80%94%20LCARS%20Phoneme%20Frequency%20Engine.html" class="hover:underline" style="color: var(--blue-soft);">02-NAMES</a>
+            <a href="NPC.html" class="hover:underline" style="color: var(--green-seafoam);">03-NPC</a>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <a href="https://venmo.com/code?user_id=3682579148440912270&created=1798053997" target="_blank" rel="noopener noreferrer" class="lcars-pill px-4 py-1.5 text-xs sm:text-sm" style="background-color: var(--green-mint); color: #070b0f;">
@@ -646,9 +351,7 @@
     </footer>
   </div>
 
-  <!-- ===================================================== -->
-  <!-- MODAL 04-FUEL: VENMO DONATION MODAL                   -->
-  <!-- ===================================================== -->
+  <!-- MODAL 04-FUEL: VENMO DONATION MODAL -->
   <div id="venmo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="lcars-card w-full max-w-md p-6 relative border-t-8" style="border-top-color: var(--green-mint);" role="dialog" aria-modal="true" aria-labelledby="venmo-modal-title">
       <button type="button" onclick="closeVenmoModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full font-bold flex items-center justify-center transition hover:brightness-125" style="background-color: #243342; color: var(--blue-ice);">
@@ -666,14 +369,13 @@
         Enjoying the Name Generator or Daggerheart NPC Generator? Click the QR code or button below to open Venmo and buy me a cup of coffee.
       </p>
 
-      <!-- Clickable QR Code Donation Button -->
       <a href="https://venmo.com/code?user_id=3682579148440912270&created=1798053997"
          target="_blank"
          rel="noopener noreferrer"
          aria-label="Scan or click Venmo QR code to donate"
          class="group block bg-white rounded-2xl p-3 w-56 mx-auto mb-3 shadow-inner border-4 transition transform hover:scale-[1.02]"
          style="border-color: var(--blue-soft);">
-        <img src="assets/Screenshot_20261223_133024_Venmo.jpg"
+        <img src="Screenshot_20261223_133024_Venmo.jpg"
              alt="Venmo QR Code for RW"
              class="w-full h-auto rounded-xl block"
              onerror="this.style.display='none'; document.getElementById('venmo-qr-fallback').classList.remove('hidden');" />
@@ -710,15 +412,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. UTILITIES: TOAST, CLIPBOARD, STARDATE & NAVIGATION
-    // =========================================================
-    const viewBadges = {
-      home: '01-HOME',
-      names: '02-NAMES',
-      npc: '03-NPC'
-    };
-
     function showToast(message) {
       const toast = document.getElementById('toast');
       const text = document.getElementById('toast-text');
@@ -749,30 +442,6 @@
       }
     }
 
-    function switchView(viewId) {
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      const target = document.getElementById(`view-${viewId}`);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.lcars-nav-btn[data-view]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === viewId);
-      });
-
-      const badge = document.getElementById('active-view-badge');
-      if (badge && viewBadges[viewId]) badge.textContent = viewBadges[viewId];
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Navigation Listeners
-    document.querySelectorAll('.lcars-nav-btn[data-view]').forEach(btn => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
-    });
-    document.querySelectorAll('[data-view-jump]').forEach(btn => {
-      btn.addEventListener('click', () => switchView(btn.dataset.viewJump));
-    });
-    document.getElementById('sidebar-coffee-btn').addEventListener('click', openVenmoModal);
-
-    // Venmo Modal Controls
     function openVenmoModal() {
       const modal = document.getElementById('venmo-modal');
       modal.classList.remove('hidden');
@@ -783,11 +452,11 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+    document.getElementById('sidebar-coffee-btn').addEventListener('click', openVenmoModal);
     document.getElementById('venmo-modal').addEventListener('click', (e) => {
       if (e.target.id === 'venmo-modal') closeVenmoModal();
     });
 
-    // Live Stardate & Clock
     function updateStardate() {
       const now = new Date();
       const start = new Date(now.getFullYear(), 0, 0);
@@ -802,336 +471,6 @@
     }
     updateStardate();
     setInterval(updateStardate, 1000);
-
-    // =========================================================
-    // 2. RANDOM NAME GENERATOR (MODULE 02-NAMES)
-    // =========================================================
-    const NAME_BANKS = {
-      fantasy: {
-        feminine: ['Alara', 'Brynn', 'Caelia', 'Dahlia', 'Elowen', 'Fiora', 'Isolde', 'Kaelen', 'Lyra', 'Mira', 'Nadia', 'Orla', 'Sera', 'Talia', 'Vespera', 'Ysolda'],
-        masculine: ['Alden', 'Bram', 'Caelum', 'Dorian', 'Eldrin', 'Garrick', 'Hadrian', 'Kael', 'Lucan', 'Malrik', 'Orion', 'Rowan', 'Soren', 'Theron', 'Varek', 'Zander'],
-        neutral: ['Avery', 'Corin', 'Devon', 'Ellis', 'Finley', 'Haven', 'Jules', 'Kiran', 'Lark', 'Morgan', 'Onyx', 'Quinn', 'Reed', 'Sage', 'Tamsin', 'Vale'],
-        surnames: ['Ashford', 'Blackwood', 'Dawnbreaker', 'Everglen', 'Frostbane', 'Goldleaf', 'Highwater', 'Ironvale', 'Mistwalker', 'Nightwind', 'Ravencrest', 'Silverthorn', 'Stormborn', 'Thornfield']
-      },
-      scifi: {
-        feminine: ['Aria', 'Celine', 'Deanna', 'Elena', 'Freya', 'Hana', 'Iris', 'Jana', 'Kira', 'Luma', 'Nova', 'Sora', 'T’Pol', 'Vala', 'Vex', 'Zara'],
-        masculine: ['Aric', 'Cyrus', 'Dax', 'Elias', 'Gideon', 'Jaxon', 'Kaelen', 'Lorcan', 'Nero', 'Pax', 'Riker', 'Silas', 'Tarek', 'Vance', 'Xander', 'Zane'],
-        neutral: ['Aexis', 'Brix', 'Cypher', 'Echo', 'Flux', 'Helix', 'Ion', 'Koda', 'Lux', 'Nyx', 'Opal', 'Quill', 'Ryn', 'Sol', 'Vega', 'Zero'],
-        surnames: ['Voss', 'Solis', 'Kestrel', 'Mercer', 'Reyes', 'Draken', 'Vane', 'Callahan', 'Nakahara', 'Sato', 'Tarkin', 'Okafor', 'Chen', 'Vektor']
-      },
-      dwarf: {
-        feminine: ['Brynja', 'Dagna', 'Freyja', 'Gretel', 'Helga', 'Ingrid', 'Katri', 'Maren', 'Orga', 'Runa', 'Sigrid', 'Thora', 'Ursa', 'Vilda'],
-        masculine: ['Balin', 'Borin', 'Dain', 'Durin', 'Fafnir', 'Gimli', 'Grom', 'Harbek', 'Kazak', 'Morgran', 'Oskar', 'Rurik', 'Thrain', 'Torin'],
-        neutral: ['Bael', 'Crag', 'Dorn', 'Flint', 'Granite', 'Hearth', 'Krag', 'Norr', 'Pyre', 'Runi', 'Slate', 'Tarn'],
-        surnames: ['Anvilheart', 'Coppervein', 'Deepdelver', 'Flintbeard', 'Goldhammer', 'Ironfist', 'Oakenshield', 'Stonehelm', 'Thunderforge', 'Trueanvil']
-      },
-      elf: {
-        feminine: ['Aelindra', 'Caelwen', 'Elaria', 'Faeriel', 'Galadriel', 'Luthien', 'Myriil', 'Naeris', 'Quelenna', 'Sylvara', 'Thalindra', 'Vaelora', 'Zephyra'],
-        masculine: ['Aelar', 'Caelen', 'Erevan', 'Faelar', 'Haladir', 'Legolin', 'Oropher', 'Raelor', 'Soveliss', 'Thalanil', 'Varis', 'Xilros'],
-        neutral: ['Aerie', 'Breeze', 'Calen', 'Elen', 'Fey', 'Lior', 'Nym', 'Pael', 'Shae', 'Tael', 'Wisp', 'Yll'],
-        surnames: ['Amastacia', 'Brightleaf', 'Dawnwhisper', 'Moonbrook', 'Nightbreeze', 'Starshadow', 'Sunweaver', 'Silverfrond', 'Windrunner']
-      },
-      tavern: {
-        feminine: ['The Silver', 'The Gilded', 'The Emerald', 'The Whispering', 'The Velvet', 'The Starlit', 'The Quiet', 'The Laughing'],
-        masculine: ['The Iron', 'The Brazen', 'The Drunken', 'The Rusty', 'The Sleeping', 'The Dancing', 'The Golden', 'The Crimson'],
-        neutral: ['The Copper', 'The Wanderer’s', 'The Misty', 'The Wayfarer’s', 'The Azure', 'The Sunken', 'The Broken', 'The Jade'],
-        surnames: ['Griffin', 'Lantern', 'Anchor', 'Chalice', 'Stag', 'Compass', 'Hound', 'Goblet', 'Oak', 'Raven', 'Flagon', 'Phoenix', 'Toad', 'Helm']
-      },
-      modern: {
-        feminine: ['Amelia', 'Chloe', 'Elena', 'Grace', 'Hannah', 'Isabella', 'Julia', 'Maya', 'Nora', 'Olivia', 'Rachel', 'Sophia', 'Zoe'],
-        masculine: ['Aaron', 'Benjamin', 'Caleb', 'Daniel', 'Ethan', 'Gabriel', 'Henry', 'Jacob', 'Liam', 'Mason', 'Nathan', 'Owen', 'Samuel'],
-        neutral: ['Alex', 'Casey', 'Jordan', 'Kai', 'Morgan', 'Parker', 'Quinn', 'Riley', 'Rowan', 'Sam', 'Taylor'],
-        surnames: ['Anderson', 'Brooks', 'Carter', 'Diaz', 'Foster', 'Hayes', 'Kim', 'Miller', 'Nguyen', 'Patel', 'Rivera', 'Sullivan', 'Turner']
-      }
-    };
-
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    let lastGeneratedNames = [];
-
-    function generateSingleName(category, tone, prefix) {
-      const bank = NAME_BANKS[category] || NAME_BANKS.fantasy;
-      let firstPool = [];
-      if (tone === 'any') {
-        firstPool = [...bank.feminine, ...bank.masculine, ...bank.neutral];
-      } else {
-        firstPool = [...(bank[tone] || bank.neutral)];
-      }
-
-      const surname = pick(bank.surnames);
-      const first = pick(firstPool);
-      if (prefix) {
-        const clean = prefix.trim().toLowerCase();
-        const filtered = firstPool.filter(n => n.toLowerCase().replace(/^the\s+/, '').startsWith(clean));
-        if (filtered.length > 0) {
-          return `${pick(filtered)} ${surname}`;
-        }
-        const cap = prefix.trim().charAt(0).toUpperCase() + prefix.trim().slice(1);
-        return `${cap}${first.toLowerCase().slice(1)} ${surname}`;
-      }
-      return `${first} ${surname}`;
-    }
-
-    function renderNames(list) {
-      const container = document.getElementById('names-output');
-      const badge = document.getElementById('names-count-badge');
-      badge.textContent = `${list.length} ${list.length === 1 ? 'ENTRY' : 'ENTRIES'}`;
-      if (!list.length) {
-        container.innerHTML = `<p class="text-sm col-span-full py-8 text-center" style="color: var(--text-muted);">Log cleared. Press <strong>GENERATE NAMES</strong> to create new entries.</p>`;
-        return;
-      }
-      container.innerHTML = list.map((name, idx) => `
-        <button type="button" onclick="copyText('${name.replace(/'/g, "\\'")}', 'COPIED: ${name.toUpperCase().replace(/'/g, "\\'")}')"
-          class="text-left px-4 py-3 rounded-xl bg-[#0b1219] border border-white/10 hover:border-[#82e0aa] hover:bg-[#13202c] transition flex items-center justify-between gap-2 group">
-          <span class="font-medium text-sm sm:text-base" style="color: var(--text-main);">
-            <span class="font-lcars text-xs mr-2" style="color: var(--blue-soft);">${String(idx + 1).padStart(2, '0')}</span>${name}
-          </span>
-          <span class="font-lcars text-[11px] opacity-60 group-hover:opacity-100" style="color: var(--green-mint);">COPY</span>
-        </button>
-      `).join('');
-    }
-
-    document.getElementById('btn-generate-names').addEventListener('click', () => {
-      const category = document.getElementById('name-category').value;
-      const tone = document.getElementById('name-tone').value;
-      const count = parseInt(document.getElementById('name-count').value, 10) || 10;
-      const prefix = document.getElementById('name-prefix').value;
-
-      const results = [];
-      for (let i = 0; i < count; i++) {
-        results.push(generateSingleName(category, tone, prefix));
-      }
-      lastGeneratedNames = results;
-      renderNames(results);
-    });
-
-    document.getElementById('btn-copy-all-names').addEventListener('click', () => {
-      if (!lastGeneratedNames.length) return showToast('NO NAMES TO COPY');
-      copyText(lastGeneratedNames.join('\n'), 'ALL NAMES COPIED');
-    });
-
-    document.getElementById('btn-clear-names').addEventListener('click', () => {
-      lastGeneratedNames = [];
-      renderNames([]);
-    });
-
-    // =========================================================
-    // 3. DAGGERHEART NPC GENERATOR (MODULE 03-NPC)
-    // =========================================================
-    const DH_DATA = {
-      ancestries: ['Human', 'Elf', 'Dwarf', 'Clank', 'Faerie', 'Fungril', 'Giant', 'Goblin', 'Halfling', 'Katari', 'Orc', 'Ribbet', 'Simiah'],
-      roles: ['Merchant', 'Guard/Soldier', 'Scholar', 'Rogue/Informant', 'Noble/Leader', 'Artisan', 'Mystic/Healer', 'Traveler'],
-      epithets: [
-        'Keeper of Forgotten Ledgers', 'of the Amber Lantern', 'the Unyielding', 'Whisper-Broker',
-        'Warden of the Outer Gate', 'the Silver-Tongued', 'Student of Starlight', 'the Twice-Born',
-        'Master of Broken Gears', 'the Quiet Blade', 'Friend to Strays', 'the Debt Collector'
-      ],
-      appearances: [
-        'Wears a patched teal cloak fastened with a tarnished brass compass.',
-        'Has ink-stained fingers, sharp pale eyes, and spectacles balanced on the tip of their nose.',
-        'Carries a carved walking staff draped in small bells that softly chime when they turn.',
-        'A jagged scar arcs across their left eyebrow, softened by a warm, practiced smile.',
-        'Always dressed in immaculate, muted-blue layers with neatly braided silver cords.',
-        'Small glowing runes shimmer faintly along the cuffs of their fingerless gloves.'
-      ],
-      personalities: [
-        'Calm, observant, and polite—until someone wastes their time.',
-        'Cheerfully eccentric, constantly interrupting themselves to take notes.',
-        'Stoic and guarded at first, fiercely loyal once trust is earned.',
-        'Sharp-witted and sarcastic, masking genuine concern behind dry humor.',
-        'Patient, soft-spoken, and deeply curious about travelers from afar.',
-        'Energetic and restless, pacing while speaking with expressive hands.'
-      ],
-      motivations: [
-        'Recover a family heirloom stolen by a local syndicate before the equinox.',
-        'Gather enough coin to retire somewhere quiet and open a modest tea house.',
-        'Prove their late mentor’s controversial theory was right all along.',
-        'Protect the neighborhood from a creeping threat the council refuses to acknowledge.',
-        'Pay off an ancient favor owed to a mysterious wandering mage.',
-        'Find a reliable courier to deliver a sealed letter beyond the border.'
-      ],
-      secrets: [
-        'Secretly passes coded messages to the resistance inside ordinary supply crates.',
-        'Is not who they claim to be—their real name appears on an old royal bounty.',
-        'Possesses a cracked key that opens a sealed vault beneath the city square.',
-        'Witnessed the local noble’s betrayal and is terrified of speaking up alone.',
-        'Is quietly harboring a wounded fugitive in their cellar.',
-        'Knows the shortcut through the perilous forest—but swore never to reveal it.'
-      ],
-      quotes: [
-        '“Gold buys answers. Patience buys the truth.”',
-        '“Keep your voice low and your boots laced. This town listens.”',
-        '“Everyone wants a hero until the bill comes due.”',
-        '“Sit, drink, and tell me what trouble followed you through my door.”',
-        '“I don’t gamble with steel—only with information.”',
-        '“If you’re looking for easy, you took a wrong turn two leagues back.”'
-      ],
-      tierNotes: {
-        '1': 'Tier 1 (Local): Difficulty 10–12 | Modest influence; helpful for starting towns, markets, and low-stakes favors.',
-        '2': 'Tier 2 (Notable): Difficulty 13–15 | Regional reputation; commands small crews, resources, or valuable guild access.',
-        '3': 'Tier 3 (Renowned): Difficulty 16–18 | Major political, arcane, or martial figure capable of altering kingdom-level events.',
-        '4': 'Tier 4 (Legendary): Difficulty 19–22 | Living legend whose actions shape the fate of the realm and draw planar attention.'
-      }
-    };
-
-    let currentNPC = null;
-    const ROSTER_KEY = 'flyingmist_dh_roster_v1';
-
-    function getRoster() {
-      try {
-        return JSON.parse(localStorage.getItem(ROSTER_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function saveRoster(list) {
-      localStorage.setItem(ROSTER_KEY, JSON.stringify(list));
-      renderRoster();
-    }
-
-    function buildNPC() {
-      const selAnc = document.getElementById('npc-ancestry').value;
-      const selRole = document.getElementById('npc-role').value;
-      const selTier = document.getElementById('npc-tier').value;
-
-      const ancestry = selAnc === 'Any' ? pick(DH_DATA.ancestries) : selAnc;
-      const role = selRole === 'Any' ? pick(DH_DATA.roles) : selRole;
-      const name = generateSingleName('fantasy', 'any', '');
-
-      return {
-        id: 'npc-' + Date.now(),
-        name,
-        epithet: pick(DH_DATA.epithets),
-        ancestry,
-        role,
-        tier: selTier,
-        appearance: pick(DH_DATA.appearances),
-        personality: pick(DH_DATA.personalities),
-        motivation: pick(DH_DATA.motivations),
-        secret: pick(DH_DATA.secrets),
-        quote: pick(DH_DATA.quotes),
-        tierNote: DH_DATA.tierNotes[selTier] || DH_DATA.tierNotes['1']
-      };
-    }
-
-    function renderCurrentNPC(npc) {
-      if (!npc) return;
-      document.getElementById('dossier-name').textContent = npc.name;
-      document.getElementById('dossier-epithet').textContent = npc.epithet;
-      document.getElementById('dossier-ancestry-badge').textContent = npc.ancestry;
-      document.getElementById('dossier-role-badge').textContent = npc.role;
-      document.getElementById('dossier-tier-badge').textContent = `Tier ${npc.tier}`;
-      document.getElementById('dossier-appearance').textContent = npc.appearance;
-      document.getElementById('dossier-personality').textContent = npc.personality;
-      document.getElementById('dossier-motivation').textContent = npc.motivation;
-      document.getElementById('dossier-secret').textContent = npc.secret;
-      document.getElementById('dossier-quote').textContent = npc.quote;
-      document.getElementById('dossier-tier-note').textContent = npc.tierNote;
-    }
-
-    function renderRoster() {
-      const list = getRoster();
-      document.getElementById('roster-count-label').textContent = `(${list.length})`;
-      document.getElementById('sidebar-roster-count').textContent = String(list.length).padStart(2, '0');
-      const container = document.getElementById('npc-roster-list');
-
-      if (!list.length) {
-        container.innerHTML = `<p class="text-sm py-3 text-center" style="color: var(--text-muted);">No NPCs saved yet. Click <strong>Save to Roster</strong> to store generated characters in your browser.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map(npc => `
-        <div class="p-3 rounded-xl bg-[#0b1219] border border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="font-lcars text-base font-bold truncate" style="color: var(--blue-ice);">${npc.name} <span class="text-xs font-normal" style="color: var(--green-seafoam);">• ${npc.ancestry} ${npc.role} (T${npc.tier})</span></p>
-            <p class="text-xs truncate" style="color: var(--text-muted);">${npc.motivation}</p>
-          </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button type="button" onclick="loadRosterNPC('${npc.id}')" class="text-xs font-lcars px-3 py-1 rounded-full" style="background-color: var(--blue-soft); color: #070b0f;">Load</button>
-            <button type="button" onclick="deleteRosterNPC('${npc.id}')" class="text-xs font-lcars px-3 py-1 rounded-full" style="background-color: #2c1e24; color: #f1948a;">Delete</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.loadRosterNPC = function (id) {
-      const found = getRoster().find(n => n.id === id);
-      if (found) {
-        currentNPC = found;
-        renderCurrentNPC(currentNPC);
-        showToast(`LOADED: ${found.name.toUpperCase()}`);
-      }
-    };
-
-    window.deleteRosterNPC = function (id) {
-      const next = getRoster().filter(n => n.id !== id);
-      saveRoster(next);
-      showToast('REMOVED FROM ROSTER');
-    };
-
-    document.getElementById('btn-generate-npc').addEventListener('click', () => {
-      currentNPC = buildNPC();
-      renderCurrentNPC(currentNPC);
-      showToast('NEW NPC GENERATED');
-    });
-
-    document.getElementById('btn-copy-dossier').addEventListener('click', () => {
-      if (!currentNPC) return showToast('GENERATE AN NPC FIRST');
-      const md = [
-        `### ${currentNPC.name} — *${currentNPC.epithet}*`,
-        `**Ancestry:** ${currentNPC.ancestry} | **Role:** ${currentNPC.role} | **Tier:** ${currentNPC.tier}`,
-        `- **Appearance:** ${currentNPC.appearance}`,
-        `- **Personality:** ${currentNPC.personality}`,
-        `- **Motivation:** ${currentNPC.motivation}`,
-        `- **Secret / Hook:** ${currentNPC.secret}`,
-        `- **Quote:** ${currentNPC.quote}`,
-        `- **Tier Note:** ${currentNPC.tierNote}`
-      ].join('\n');
-      copyText(md, 'DOSSIER COPIED (MARKDOWN)');
-    });
-
-    document.getElementById('btn-save-npc').addEventListener('click', () => {
-      if (!currentNPC) return showToast('GENERATE AN NPC FIRST');
-      const roster = getRoster();
-      if (roster.some(n => n.id === currentNPC.id)) {
-        return showToast('ALREADY IN ROSTER');
-      }
-      roster.unshift(currentNPC);
-      saveRoster(roster);
-      showToast('SAVED TO ROSTER');
-    });
-
-    document.getElementById('btn-clear-roster').addEventListener('click', () => {
-      saveRoster([]);
-      showToast('ROSTER CLEARED');
-    });
-
-    // Individual Field Rerolls
-    document.querySelectorAll('[data-reroll]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!currentNPC) {
-          currentNPC = buildNPC();
-        }
-        const field = btn.dataset.reroll;
-        const map = {
-          appearance: DH_DATA.appearances,
-          personality: DH_DATA.personalities,
-          motivation: DH_DATA.motivations,
-          secret: DH_DATA.secrets,
-          quote: DH_DATA.quotes
-        };
-        if (map[field]) {
-          currentNPC[field] = pick(map[field]);
-          renderCurrentNPC(currentNPC);
-          showToast(`REROLLED ${field.toUpperCase()}`);
-        }
-      });
-    });
-
-    // Initialize default sample state on load
-    renderRoster();
-    currentNPC = buildNPC();
-    renderCurrentNPC(currentNPC);
   </script>
 </body>
 </html>
