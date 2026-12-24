@@ -122,14 +122,36 @@
 
     @media (min-width: 1024px) {
       .lcars-nav-btn {
-        border-radius: 0;
-        text-align: right;
-        padding: 0.95rem 1rem 0.65rem 0.75rem;
-      }
-      .lcars-nav-btn.active {
-        box-shadow: inset -6px 0 0 #ffffff;
-        filter: brightness(1.12);
-      }
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  font-family: 'Antonio', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #070b0f;
+  background: var(--blue-mid);
+  border-radius: 4px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lcars-nav-btn:hover {
+  background: var(--blue-light);
+}
+
+.lcars-nav-btn.active {
+  background: var(--green-light);
+}
+
+.side-fill {
+  flex: 1;
+  background: linear-gradient(180deg, var(--blue-dark) 0%, var(--green-dark) 100%);
+  min-height: 80px;
+  border-radius: 4px;
+}
     }
 
     .lcars-nav-btn.active {
@@ -517,7 +539,7 @@
 
       <!-- QR Code Placeholder Frame -->
       <div class="bg-white rounded-2xl p-4 w-52 h-52 mx-auto mb-4 flex flex-col items-center justify-center shadow-inner border-4" style="border-color: var(--blue-soft);">
-        <svg viewBox="0 0 100 100" class="w-36 h-36" aria-label="Venmo QR Code Placeholder">
+        <svg viewBox="0 0 100 100" class="w-36 h-36" aria-label="Screenshot_20261223_133024_Venmo.jpg">
           <rect x="0" y="0" width="100" height="100" fill="#ffffff"/>
           <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0b1219" stroke-width="6"/>
           <rect x="14" y="14" width="10" height="10" fill="#0b1219"/>
